@@ -3,15 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gabe Studio 3D | Immersive Architectural Visualization &amp; 360° Tours</title>
-  <meta name="description" content="Immersive 360° virtual tours and 360° VR architectural visualization for architecture studios, real estate developers, and interior designers worldwide." />
-  <meta property="og:title" content="Gabe Studio 3D | Experience Architecture Before It's Built" />
-  <meta property="og:description" content="Immersive 360° tours and VR architectural visualization for architecture studios and developers worldwide." />
-  <meta property="og:image" content="https://drive.google.com/thumbnail?id=10J5sd9nb6UKgXGlc91APjwqM81rvq-hj&sz=w1600" />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=13kC0AjV3XMVp0pDLCDBK8YKD0C4iXsC8&sz=w200" />
-
+  <title>Gabe Studio 3D | Architectural Visualization &amp; 360° Tours</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -55,26 +47,32 @@
     /* Reveal Animations */
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Respect Reduced Motion */
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto !important; }
-      .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-      }
-      * {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
+    /* Cities Marquee Bar */
+    .cities-marquee-wrapper {
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .cities-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: citiesScroll 34s linear infinite;
+      will-change: transform;
+    }
+    .cities-marquee-wrapper:hover .cities-marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes citiesScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
     /* Before / After Comparison Slider */
@@ -126,15 +124,19 @@
     /* Scrollytelling Step Active State */
     .story-step {
       border-left: 2px solid #262A34;
-      transition: all 0.3s ease;
+      transition: all 0.35s ease;
       cursor: pointer;
     }
     .story-step.active {
       border-left-color: var(--gold);
       background: linear-gradient(90deg, rgba(197, 160, 101, 0.08), transparent);
     }
-    .story-step.active h3 { color: #F3F4F6; }
-    .story-step.active p { color: #D1D5DB; }
+    .story-step.active h3 {
+      color: #F3F4F6;
+    }
+    .story-step.active p {
+      color: #D1D5DB;
+    }
 
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; }
@@ -146,439 +148,171 @@
 <body class="antialiased selection:bg-[#C5A065]/30 selection:text-white">
 
   <!-- Scroll Progress Bar -->
-  <div id="scrollProgress" aria-hidden="true"></div>
+  <div id="scrollProgress"></div>
 
   <!-- HEADER -->
-  <header class="fixed top-0 left-0 right-0 z-40 bg-[#0F1115]/90 backdrop-blur-md border-b border-[#262A34]/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center shrink-0" aria-label="Gabe Studio 3D Home">
+  <header class="fixed top-0 left-0 right-0 z-40 bg-[#0F1115]/85 backdrop-blur-md border-b border-[#262A34]/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between gap-4">
+      <!-- Brand Logo (Google Drive) -->
+      <a href="#top" class="flex items-center shrink-0" aria-label="Gabe Studio 3D">
         <img
           src="https://drive.google.com/thumbnail?id=13kC0AjV3XMVp0pDLCDBK8YKD0C4iXsC8&sz=w1000"
           alt="Gabe Studio 3D"
-          class="h-14 sm:h-20 w-auto object-contain"
+          class="h-16 sm:h-20 w-auto object-contain"
         />
       </a>
 
       <!-- Desktop Nav -->
-      <nav class="hidden lg:flex items-center gap-7 text-xs font-medium tracking-wide uppercase text-[#9CA3AF]" aria-label="Primary Navigation">
-        <a href="#tours" data-i18n="navTours" class="hover:text-[#C5A065] transition">360° Tours</a>
-        <a href="#projects" data-i18n="navWork" class="hover:text-[#C5A065] transition">Experiences</a>
-        <a href="#vr" data-i18n="navVr" class="hover:text-[#C5A065] transition">VR</a>
-        <a href="#services" data-i18n="navServices" class="hover:text-[#C5A065] transition">Services</a>
-        <a href="#workflow" data-i18n="navProcess" class="hover:text-[#C5A065] transition">Workflow</a>
+      <nav class="hidden md:flex items-center gap-7 text-xs font-medium tracking-wide uppercase text-[#9CA3AF]">
+        <a href="#scrollytelling" data-i18n="navProcess" class="hover:text-[#C5A065] transition">Process</a>
         <a href="#compare" data-i18n="navCompare" class="hover:text-[#C5A065] transition">Before / After</a>
+        <a href="#projects" data-i18n="navWork" class="hover:text-[#C5A065] transition">Selected Work</a>
+        <a href="#about" data-i18n="navAbout" class="hover:text-[#C5A065] transition">About</a>
         <a href="#contact" data-i18n="navContact" class="hover:text-[#C5A065] transition">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-        <div class="flex items-center bg-[#171A21] border border-[#262A34] rounded-full p-0.5 text-[11px] font-semibold" role="group" aria-label="Language switcher">
-          <button type="button" id="btnLangEn" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full bg-[#C5A065] text-[#0F1115] transition" aria-label="Switch to English">EN</button>
-          <button type="button" id="btnLangPt" onclick="setLanguage('pt')" class="px-2.5 py-1 rounded-full text-[#9CA3AF] hover:text-white transition" aria-label="Mudar para Português">PT</button>
+      <!-- Language Toggle + CTA -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="flex items-center bg-[#171A21] border border-[#262A34] rounded-full p-0.5 text-[11px] font-semibold">
+          <button type="button" id="btnLangEn" onclick="setLanguage('en')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#C5A065] text-[#0F1115] transition">
+            <img src="https://drive.google.com/thumbnail?id=1cPR0dAz7xjWPXsS4bGJQbvLH4pU2Ns_p&sz=w100" alt="EN" class="w-3.5 h-3.5 rounded-full object-cover shrink-0" />
+            <span>EN</span>
+          </button>
+          <button type="button" id="btnLangPt" onclick="setLanguage('pt')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[#9CA3AF] hover:text-white transition">
+            <img src="https://drive.google.com/thumbnail?id=1E_TFyV6dYXvjHje5T8UoRYfabjoObbkn&sz=w100" alt="PT" class="w-3.5 h-3.5 rounded-full object-cover shrink-0" />
+            <span>PT</span>
+          </button>
         </div>
         <button type="button" onclick="openPanoeeModal()" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C5A065] hover:bg-[#D6B784] text-[#0F1115] text-xs font-semibold transition">
           <span data-i18n="navTourBtn">360° Tour</span>
         </button>
-        <!-- Mobile Menu Button -->
-        <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-[#171A21] border border-[#262A34] text-white hover:border-[#C5A065] transition" aria-label="Toggle Menu" aria-expanded="false">
-          <i id="mobileMenuIcon" data-lucide="menu" class="w-5 h-5"></i>
-        </button>
       </div>
     </div>
-
-    <!-- Mobile Nav Drawer -->
-    <nav id="mobileMenu" class="hidden lg:hidden bg-[#171A21] border-t border-[#262A34] px-4 py-4 space-y-1" aria-label="Mobile Navigation">
-      <a href="#tours" onclick="closeMobileMenu()" data-i18n="navTours" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#D1D5DB] hover:bg-[#262A34] hover:text-[#C5A065]">360° Tours</a>
-      <a href="#projects" onclick="closeMobileMenu()" data-i18n="navWork" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#D1D5DB] hover:bg-[#262A34] hover:text-[#C5A065]">Experiences</a>
-      <a href="#vr" onclick="closeMobileMenu()" data-i18n="navVr" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#D1D5DB] hover:bg-[#262A34] hover:text-[#C5A065]">VR</a>
-      <a href="#services" onclick="closeMobileMenu()" data-i18n="navServices" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#D1D5DB] hover:bg-[#262A34] hover:text-[#C5A065]">Services</a>
-      <a href="#workflow" onclick="closeMobileMenu()" data-i18n="navProcess" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#D1D5DB] hover:bg-[#262A34] hover:text-[#C5A065]">Workflow</a>
-      <a href="#compare" onclick="closeMobileMenu()" data-i18n="navCompare" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#D1D5DB] hover:bg-[#262A34] hover:text-[#C5A065]">Before / After</a>
-      <a href="#about" onclick="closeMobileMenu()" data-i18n="navAbout" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#D1D5DB] hover:bg-[#262A34] hover:text-[#C5A065]">About</a>
-      <a href="#contact" onclick="closeMobileMenu()" data-i18n="navContact" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#D1D5DB] hover:bg-[#262A34] hover:text-[#C5A065]">Contact</a>
-    </nav>
   </header>
 
-  <main id="top" class="pt-20 sm:pt-24">
+  <main id="top" class="pt-24">
 
-    <!-- 1. HERO SECTION -->
-    <section class="relative min-h-[86vh] flex items-center overflow-hidden">
+    <!-- HERO SECTION -->
+    <section class="relative min-h-[88vh] flex items-center overflow-hidden">
+      <!-- Darkened Background Image -->
       <div class="absolute inset-0 z-0">
         <img
           src="https://drive.google.com/thumbnail?id=1rUzVlyqnCyokDS1ziBX6JFYeRpSP4N8e&sz=w2000"
           alt="Architectural Visualization Background"
           class="w-full h-full object-cover opacity-50"
         />
-        <div class="absolute inset-0 bg-gradient-to-b from-[#0F1115]/70 via-[#0F1115]/55 to-[#0F1115]"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-[#0F1115]/80 via-[#0F1115]/45 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0F1115]/65 via-[#0F1115]/50 to-[#0F1115]"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0F1115]/75 via-[#0F1115]/40 to-transparent"></div>
       </div>
 
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-22 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <!-- Left Copy -->
-        <div class="lg:col-span-6 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171A21]/90 border border-[#C5A065]/35 text-[11px] font-medium tracking-wider uppercase text-[#C5A065]">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171A21]/90 border border-[#C5A065]/30 text-[11px] font-medium tracking-wider uppercase text-[#C5A065]">
             <span class="w-1.5 h-1.5 rounded-full bg-[#C5A065] animate-pulse"></span>
-            <span data-i18n="heroBadge">Immersive Architectural Visualization</span>
+            <span data-i18n="heroBadge">Remote Archviz • Worldwide Studios</span>
           </div>
 
           <h1 data-i18n="heroTitle" class="font-serif-display text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-white">
-            Experience Architecture Before It's Built.
+            Bringing architectural visions to life in photorealistic 3D.
           </h1>
 
-          <p data-i18n="heroSubtitle" class="text-base sm:text-lg text-[#D1D5DB] max-w-xl leading-relaxed">
-            Immersive 360° tours and VR architectural visualization for architecture studios and developers worldwide.
+          <p data-i18n="heroSubtitle" class="text-base sm:text-lg text-[#D1D5DB] max-w-2xl leading-relaxed">
+            I help architecture studios and developers transform CAD drawings and 3D models into cinematic renders and interactive 360° virtual tours.
           </p>
 
-          <div class="flex flex-wrap items-center gap-3.5 pt-2">
-            <a href="#tours" class="px-6 py-3.5 rounded-full bg-[#C5A065] hover:bg-[#D6B784] text-[#0F1115] text-sm font-semibold transition shadow-lg shadow-[#C5A065]/20 flex items-center gap-2">
-              <i data-lucide="compass" class="w-4 h-4"></i>
-              <span data-i18n="heroCtaExplore">Explore Interactive Experience</span>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#projects" class="px-6 py-3.5 rounded-full bg-[#C5A065] hover:bg-[#D6B784] text-[#0F1115] text-sm font-semibold transition shadow-lg shadow-[#C5A065]/20 flex items-center gap-2">
+              <span data-i18n="heroCtaWork">View Selected Work</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
             </a>
-            <a href="#contact" class="px-6 py-3.5 rounded-full bg-[#171A21]/90 hover:bg-[#262A34] border border-[#262A34] hover:border-[#C5A065]/50 text-white text-sm font-semibold transition flex items-center gap-2">
-              <span data-i18n="heroCtaContact">Discuss Your Project</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#C5A065]"></i>
-            </a>
+            <button type="button" onclick="openPanoeeModal()" class="px-6 py-3.5 rounded-full bg-[#171A21]/90 hover:bg-[#262A34] border border-[#262A34] hover:border-[#C5A065]/50 text-white text-sm font-semibold transition flex items-center gap-2">
+              <i data-lucide="compass" class="w-4 h-4 text-[#C5A065]"></i>
+              <span data-i18n="heroCtaDemo">Interactive 360° Demo</span>
+            </button>
           </div>
         </div>
 
-        <!-- Right Interactive 360° Demonstration -->
-        <div class="lg:col-span-6 space-y-4">
+        <!-- Right Interactive 360° Preview Card -->
+        <div class="lg:col-span-5 space-y-3">
           <div
-            onclick="openPanoeeModal('https://tour.panoee.net/6b31dd011dfafb522fd3d4e5/imagem360png_8fdc4987', 'Gabe Studio 3D | Interactive 360° Tour 01')"
-            class="group relative rounded-2xl overflow-hidden border border-[#C5A065]/45 hover:border-[#C5A065] bg-[#171A21] shadow-2xl shadow-[#C5A065]/10 cursor-pointer transition-all duration-300"
-            role="button"
-            tabindex="0"
-            aria-label="Start Interactive 360° Tour 01"
+            onclick="openPanoeeModal()"
+            class="group relative rounded-2xl overflow-hidden border border-[#C5A065]/40 hover:border-[#C5A065] bg-[#171A21] shadow-2xl shadow-[#C5A065]/10 cursor-pointer transition-all duration-300"
           >
-            <div class="relative aspect-[16/10] w-full overflow-hidden">
+            <div class="relative aspect-[4/3] w-full overflow-hidden">
               <img
                 src="https://drive.google.com/thumbnail?id=10J5sd9nb6UKgXGlc91APjwqM81rvq-hj&sz=w1600"
-                alt="Interactive 360° Virtual Tour Preview"
+                alt="360° Virtual Tour Preview"
                 class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
               />
-              <div class="absolute inset-0 bg-[#0F1115]/45 group-hover:bg-[#0F1115]/30 transition duration-300"></div>
+              <div class="absolute inset-0 bg-[#0F1115]/50 group-hover:bg-[#0F1115]/35 transition duration-300"></div>
               <div class="absolute top-3.5 left-3.5">
                 <span data-i18n="heroCardBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C5A065] text-[#0F1115] text-[10px] font-bold uppercase tracking-wider shadow-lg">
                   Interactive 360° Tour
                 </span>
               </div>
               <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center gap-3">
-                <span class="w-16 h-16 rounded-full bg-[#C5A065] text-[#0F1115] flex items-center justify-center shadow-2xl transition transform group-hover:scale-110">
-                  <i data-lucide="play" class="w-7 h-7 fill-current ml-0.5"></i>
+                <span data-i18n="heroCardHeading" class="font-serif-display text-xl sm:text-2xl text-white drop-shadow-lg">
+                  Explore an Interactive Project
                 </span>
-                <span data-i18n="heroCardBtn" class="px-5 py-2 rounded-full bg-[#0F1115]/85 backdrop-blur border border-[#C5A065]/40 text-white text-xs sm:text-sm font-semibold">
-                  Start 360° Walkthrough
+                <span class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-[#C5A065] hover:bg-[#D6B784] text-[#0F1115] text-xs sm:text-sm font-semibold shadow-2xl transition transform group-hover:scale-105">
+                  <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                  <span data-i18n="heroCardBtn">Start 360° Walkthrough</span>
                 </span>
               </div>
             </div>
-            <div class="p-4 flex items-center justify-between gap-3 border-t border-[#262A34]">
+            <div class="p-4 sm:p-5 flex items-center justify-between gap-3 border-t border-[#262A34]">
               <div>
-                <h2 data-i18n="heroCardTitle" class="text-sm font-semibold text-white">Live Panoee 360° Walkthrough</h2>
-                <p data-i18n="heroCardSub" class="text-xs text-[#9CA3AF]">Desktop, tablet, mobile &amp; VR headset compatible</p>
+                <h3 data-i18n="heroCardTitle" class="text-sm font-semibold text-white">Live Panoee 360° Walkthrough</h3>
+                <p data-i18n="heroCardSub" class="text-xs text-[#9CA3AF]">Click to explore in full screen • VR &amp; Meta Quest ready</p>
               </div>
-              <div class="w-9 h-9 rounded-full border border-[#C5A065]/40 bg-[#C5A065]/10 flex items-center justify-center text-[#C5A065] shrink-0">
+              <div class="w-10 h-10 rounded-full border border-[#C5A065]/40 bg-[#C5A065]/10 flex items-center justify-center text-[#C5A065] shrink-0">
                 <i data-lucide="maximize-2" class="w-4 h-4"></i>
               </div>
             </div>
           </div>
 
-          <!-- Second 360° Quick Launch -->
-          <div
-            onclick="openPanoeeModal('https://tour.panoee.net/6b32acad1dfafb522fe2c6bf', 'Gabe Studio 3D | Interactive 360° Tour 02')"
-            class="group relative rounded-2xl overflow-hidden border border-[#C5A065]/30 hover:border-[#C5A065] bg-[#171A21] shadow-xl cursor-pointer transition-all duration-300 flex items-center gap-4 p-2.5 pr-4"
-            role="button"
-            tabindex="0"
-            aria-label="Start Interactive 360° Tour 02"
-          >
-            <div class="relative w-28 sm:w-32 aspect-[16/10] rounded-xl overflow-hidden shrink-0 border border-[#262A34]">
-              <img
-                src="https://drive.google.com/thumbnail?id=1H50YdvwpC1X8cxk7DZztgSQPmluhdCCs&sz=w800"
-                alt="360° Virtual Tour 02 Preview"
-                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-              />
-              <div class="absolute inset-0 bg-[#0F1115]/35 group-hover:bg-[#0F1115]/20 transition flex items-center justify-center">
-                <span class="w-8 h-8 rounded-full bg-[#C5A065] text-[#0F1115] flex items-center justify-center shadow-lg">
-                  <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
-                </span>
-              </div>
-            </div>
-            <div class="min-w-0 flex-1">
-              <span data-i18n="heroCard2Badge" class="text-[10px] font-bold uppercase tracking-wider text-[#C5A065]">Interactive 360° Tour 02</span>
-              <h3 data-i18n="tour2Title" class="text-sm font-semibold text-white group-hover:text-[#C5A065] transition truncate">Interactive 360° Virtual Tour 02</h3>
-              <p data-i18n="tourCompat" class="text-[11px] text-[#9CA3AF] truncate">Browser • Mobile • Tablet • VR Ready</p>
-            </div>
-            <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#C5A065] shrink-0"></i>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. INTERACTIVE 360° TOURS (MAIN PRODUCT) -->
-    <section id="tours" class="py-20 lg:py-28 border-t border-[#262A34]/60 bg-[#12141A] relative overflow-hidden">
-      <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[360px] rounded-full bg-[#C5A065]/5 blur-3xl"></div>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
-          <div class="max-w-2xl">
-            <span data-i18n="toursEyebrow" class="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A065]">Main Product</span>
-            <h2 data-i18n="toursTitle" class="font-serif-display text-3xl sm:text-4xl lg:text-5xl text-white mt-2">Interactive 360° Virtual Tours</h2>
-            <p data-i18n="toursSub" class="text-sm sm:text-base text-[#9CA3AF] mt-3 leading-relaxed">Navigable architectural experiences built for instant presentation via browser link — on desktop, tablet, and smartphone, with zero downloads.</p>
-          </div>
-          <div class="flex flex-wrap gap-2 text-[11px] font-medium text-[#D1D5DB]">
-            <span class="px-3 py-1.5 rounded-full bg-[#171A21] border border-[#262A34] flex items-center gap-1.5"><i data-lucide="compass" class="w-3.5 h-3.5 text-[#C5A065]"></i> <span data-i18n="featPano">360° Panorama</span></span>
-            <span class="px-3 py-1.5 rounded-full bg-[#171A21] border border-[#262A34] flex items-center gap-1.5"><i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-[#C5A065]"></i> <span data-i18n="featHotspots">Hotspots &amp; Transitions</span></span>
-            <span class="px-3 py-1.5 rounded-full bg-[#171A21] border border-[#262A34] flex items-center gap-1.5"><i data-lucide="link-2" class="w-3.5 h-3.5 text-[#C5A065]"></i> <span data-i18n="featShare">Shareable Link</span></span>
-          </div>
-        </div>
-
-        <!-- Two Featured 360° Tours -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 reveal">
-          <!-- Tour 01 -->
-          <article class="group rounded-2xl overflow-hidden bg-[#171A21] border border-[#C5A065]/35 hover:border-[#C5A065] transition-all duration-300 shadow-2xl flex flex-col">
+          <!-- Extra 360° Tours in Hero -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Sarasota House -->
             <div
-              onclick="openPanoeeModal('https://tour.panoee.net/6b31dd011dfafb522fd3d4e5/imagem360png_8fdc4987', 'Gabe Studio 3D | Interactive 360° Tour 01')"
-              class="relative aspect-[16/10] overflow-hidden cursor-pointer"
+              onclick="openPanoeeModal('https://tour.panoee.net/6b32c3736ea255061f37351b')"
+              class="group flex items-center gap-3 p-2.5 rounded-xl bg-[#171A21]/95 border border-[#262A34] hover:border-[#C5A065]/60 cursor-pointer transition"
             >
-              <img
-                src="https://drive.google.com/thumbnail?id=10J5sd9nb6UKgXGlc91APjwqM81rvq-hj&sz=w1600"
-                alt="Interactive 360° Virtual Tour 01"
-                loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
-              />
-              <div class="absolute inset-0 bg-[#0F1115]/40 group-hover:bg-[#0F1115]/25 transition"></div>
-              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#C5A065] text-[#0F1115] text-[10px] font-bold uppercase tracking-wider">Tour 01</span>
-              <div class="absolute inset-0 flex items-center justify-center">
-                <span class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#C5A065] text-[#0F1115] text-xs font-bold uppercase tracking-wider shadow-2xl transition transform group-hover:scale-105">
-                  <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-                  <span data-i18n="tourLaunchBtn">Launch 360° Tour</span>
-                </span>
+              <div class="relative w-16 h-12 rounded-lg overflow-hidden shrink-0">
+                <img
+                  src="https://drive.google.com/thumbnail?id=1cFinsYyURSRYB_QZpKqLHEM3BS4xlEiT&sz=w400"
+                  alt="Sarasota House 360° Tour"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <div class="absolute inset-0 bg-[#0F1115]/35 flex items-center justify-center">
+                  <i data-lucide="play" class="w-3.5 h-3.5 text-[#C5A065] fill-current"></i>
+                </div>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-[9px] font-bold uppercase tracking-wider text-[#C5A065]">360° Tour</div>
+                <div class="text-xs font-semibold text-white truncate">Sarasota House</div>
               </div>
             </div>
-            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
-              <div class="space-y-2">
-                <h3 data-i18n="tour1Title" class="text-xl font-semibold text-white">Interactive 360° Virtual Tour 01</h3>
-                <p data-i18n="tour1Desc" class="text-sm text-[#9CA3AF] leading-relaxed">Full-screen navigable architectural walkthrough with smooth room transitions, hotspots, and panoramic lighting fidelity.</p>
-              </div>
-              <div class="pt-4 border-t border-[#262A34] flex flex-wrap items-center justify-between gap-3">
-                <span data-i18n="tourCompat" class="text-xs text-[#D1D5DB] flex items-center gap-1.5">
-                  <i data-lucide="monitor-smartphone" class="w-4 h-4 text-[#C5A065]"></i>
-                  Browser • Mobile • Tablet • VR Ready
-                </span>
-                <button type="button" onclick="openPanoeeModal('https://tour.panoee.net/6b31dd011dfafb522fd3d4e5/imagem360png_8fdc4987', 'Gabe Studio 3D | Interactive 360° Tour 01')" class="text-xs font-semibold text-[#C5A065] hover:text-[#D6B784] flex items-center gap-1">
-                  <span data-i18n="tourOpenLink">Open Experience</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-            </div>
-          </article>
 
-          <!-- Tour 02 -->
-          <article class="group rounded-2xl overflow-hidden bg-[#171A21] border border-[#C5A065]/35 hover:border-[#C5A065] transition-all duration-300 shadow-2xl flex flex-col">
+            <!-- SCLTA Apartment -->
             <div
-              onclick="openPanoeeModal('https://tour.panoee.net/6b32acad1dfafb522fe2c6bf', 'Gabe Studio 3D | Interactive 360° Tour 02')"
-              class="relative aspect-[16/10] overflow-hidden cursor-pointer"
+              onclick="openPanoeeModal('https://tour.panoee.net/6b32acad1dfafb522fe2c6bf')"
+              class="group flex items-center gap-3 p-2.5 rounded-xl bg-[#171A21]/95 border border-[#262A34] hover:border-[#C5A065]/60 cursor-pointer transition"
             >
-              <img
-                src="https://drive.google.com/thumbnail?id=1H50YdvwpC1X8cxk7DZztgSQPmluhdCCs&sz=w1600"
-                alt="Interactive 360° Virtual Tour 02"
-                loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
-              />
-              <div class="absolute inset-0 bg-[#0F1115]/40 group-hover:bg-[#0F1115]/25 transition"></div>
-              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#C5A065] text-[#0F1115] text-[10px] font-bold uppercase tracking-wider">Tour 02</span>
-              <div class="absolute inset-0 flex items-center justify-center">
-                <span class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#C5A065] text-[#0F1115] text-xs font-bold uppercase tracking-wider shadow-2xl transition transform group-hover:scale-105">
-                  <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-                  <span data-i18n="tourLaunchBtn">Launch 360° Tour</span>
-                </span>
+              <div class="relative w-16 h-12 rounded-lg overflow-hidden shrink-0">
+                <img
+                  src="https://drive.google.com/thumbnail?id=1H50YdvwpC1X8cxk7DZztgSQPmluhdCCs&sz=w400"
+                  alt="SCLTA Apartment 360° Tour"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <div class="absolute inset-0 bg-[#0F1115]/35 flex items-center justify-center">
+                  <i data-lucide="play" class="w-3.5 h-3.5 text-[#C5A065] fill-current"></i>
+                </div>
               </div>
-            </div>
-            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
-              <div class="space-y-2">
-                <h3 data-i18n="tour2Title" class="text-xl font-semibold text-white">Interactive 360° Virtual Tour 02</h3>
-                <p data-i18n="tour2Desc" class="text-sm text-[#9CA3AF] leading-relaxed">Immersive interior panoramic experience allowing clients to explore every angle and finish directly in their browser.</p>
-              </div>
-              <div class="pt-4 border-t border-[#262A34] flex flex-wrap items-center justify-between gap-3">
-                <span data-i18n="tourCompat" class="text-xs text-[#D1D5DB] flex items-center gap-1.5">
-                  <i data-lucide="monitor-smartphone" class="w-4 h-4 text-[#C5A065]"></i>
-                  Browser • Mobile • Tablet • VR Ready
-                </span>
-                <button type="button" onclick="openPanoeeModal('https://tour.panoee.net/6b32acad1dfafb522fe2c6bf', 'Gabe Studio 3D | Interactive 360° Tour 02')" class="text-xs font-semibold text-[#C5A065] hover:text-[#D6B784] flex items-center gap-1">
-                  <span data-i18n="tourOpenLink">Open Experience</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Tour 03 -->
-          <article class="group rounded-2xl overflow-hidden bg-[#171A21] border border-[#C5A065]/35 hover:border-[#C5A065] transition-all duration-300 shadow-2xl flex flex-col md:col-span-2 lg:col-span-1">
-            <div
-              onclick="openPanoeeModal('https://tour.panoee.net/6b32c3736ea255061f37351b', 'Gabe Studio 3D | Interactive 360° Tour 03')"
-              class="relative aspect-[16/10] overflow-hidden cursor-pointer"
-            >
-              <img
-                src="https://drive.google.com/thumbnail?id=1cFinsYyURSRYB_QZpKqLHEM3BS4xlEiT&sz=w1600"
-                alt="Interactive 360° Virtual Tour 03"
-                loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
-              />
-              <div class="absolute inset-0 bg-[#0F1115]/40 group-hover:bg-[#0F1115]/25 transition"></div>
-              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#C5A065] text-[#0F1115] text-[10px] font-bold uppercase tracking-wider">Tour 03</span>
-              <div class="absolute inset-0 flex items-center justify-center">
-                <span class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#C5A065] text-[#0F1115] text-xs font-bold uppercase tracking-wider shadow-2xl transition transform group-hover:scale-105">
-                  <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-                  <span data-i18n="tourLaunchBtn">Launch 360° Tour</span>
-                </span>
-              </div>
-            </div>
-            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
-              <div class="space-y-2">
-                <h3 data-i18n="tour3Title" class="text-xl font-semibold text-white">Interactive 360° Virtual Tour 03</h3>
-                <p data-i18n="tour3Desc" class="text-sm text-[#9CA3AF] leading-relaxed">Full-screen navigable residential walkthrough with realistic lighting, hotspots, and seamless panoramic exploration.</p>
-              </div>
-              <div class="pt-4 border-t border-[#262A34] flex flex-wrap items-center justify-between gap-3">
-                <span data-i18n="tourCompat" class="text-xs text-[#D1D5DB] flex items-center gap-1.5">
-                  <i data-lucide="monitor-smartphone" class="w-4 h-4 text-[#C5A065]"></i>
-                  Browser • Mobile • Tablet • VR Ready
-                </span>
-                <button type="button" onclick="openPanoeeModal('https://tour.panoee.net/6b32c3736ea255061f37351b', 'Gabe Studio 3D | Interactive 360° Tour 03')" class="text-xs font-semibold text-[#C5A065] hover:text-[#D6B784] flex items-center gap-1">
-                  <span data-i18n="tourOpenLink">Open Experience</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. SELECTED EXPERIENCES (PORTFOLIO) -->
-    <section id="projects" class="py-20 lg:py-28 border-t border-[#262A34]/60 bg-[#0F1115]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
-          <div>
-            <span data-i18n="workEyebrow" class="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A065]">Portfolio</span>
-            <h2 data-i18n="workTitle" class="font-serif-display text-3xl sm:text-4xl text-white mt-2">Selected Experiences</h2>
-          </div>
-          <p data-i18n="workSub" class="text-sm text-[#9CA3AF] max-w-md">Architectural visualization studies, exterior concepts, and interactive 360° walkthroughs crafted for clarity and realism.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
-          <!-- Modern House 01 -->
-          <div onclick="openProjectGallery('modernHouse1')" class="group cursor-pointer rounded-2xl overflow-hidden bg-[#171A21] border border-[#262A34] hover:border-[#C5A065]/60 transition flex flex-col">
-            <div class="relative aspect-[16/10] overflow-hidden">
-              <img src="https://drive.google.com/thumbnail?id=1rUzVlyqnCyokDS1ziBX6JFYeRpSP4N8e&sz=w1200" alt="Modern House 01" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#0F1115]/80 backdrop-blur border border-white/10 text-[10px] font-semibold text-white">3 Photos</span>
-            </div>
-            <div class="p-5 flex items-center justify-between gap-3">
-              <div>
-                <h3 class="text-base font-semibold text-white group-hover:text-[#C5A065] transition">Modern House 01</h3>
-                <p data-i18n="projMod1Sub" class="text-xs text-[#9CA3AF] mt-0.5">Contemporary exterior &amp; lighting</p>
-              </div>
-              <div class="w-9 h-9 rounded-full border border-[#262A34] group-hover:border-[#C5A065] flex items-center justify-center text-[#9CA3AF] group-hover:text-[#C5A065] transition shrink-0">
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </div>
-            </div>
-          </div>
-
-          <!-- Modern House 02 -->
-          <div onclick="openProjectGallery('modernHouse2')" class="group cursor-pointer rounded-2xl overflow-hidden bg-[#171A21] border border-[#262A34] hover:border-[#C5A065]/60 transition flex flex-col">
-            <div class="relative aspect-[16/10] overflow-hidden">
-              <img src="https://drive.google.com/thumbnail?id=1XXAuycus8ntM3gFL4f9libeFHJYXRAgR&sz=w1200" alt="Modern House 02" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#0F1115]/80 backdrop-blur border border-white/10 text-[10px] font-semibold text-white">3 Photos</span>
-            </div>
-            <div class="p-5 flex items-center justify-between gap-3">
-              <div>
-                <h3 class="text-base font-semibold text-white group-hover:text-[#C5A065] transition">Modern House 02</h3>
-                <p data-i18n="projMod2Sub" class="text-xs text-[#9CA3AF] mt-0.5">Architectural volume &amp; dusk mood</p>
-              </div>
-              <div class="w-9 h-9 rounded-full border border-[#262A34] group-hover:border-[#C5A065] flex items-center justify-center text-[#9CA3AF] group-hover:text-[#C5A065] transition shrink-0">
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </div>
-            </div>
-          </div>
-
-          <!-- Country House -->
-          <div onclick="openProjectGallery('countryHouse1')" class="group cursor-pointer rounded-2xl overflow-hidden bg-[#171A21] border border-[#262A34] hover:border-[#C5A065]/60 transition flex flex-col">
-            <div class="relative aspect-[16/10] overflow-hidden">
-              <img src="https://drive.google.com/thumbnail?id=1_zdYZ6ojkFnhbJbKqVdzXLzfZq1_4WQd&sz=w1200" alt="Country House" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#0F1115]/80 backdrop-blur border border-white/10 text-[10px] font-semibold text-white">5 Photos</span>
-            </div>
-            <div class="p-5 flex items-center justify-between gap-3">
-              <div>
-                <h3 class="text-base font-semibold text-white group-hover:text-[#C5A065] transition">Country House</h3>
-                <p data-i18n="projCH1Sub" class="text-xs text-[#9CA3AF] mt-0.5">Warm wood &amp; natural landscape</p>
-              </div>
-              <div class="w-9 h-9 rounded-full border border-[#262A34] group-hover:border-[#C5A065] flex items-center justify-center text-[#9CA3AF] group-hover:text-[#C5A065] transition shrink-0">
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </div>
-            </div>
-          </div>
-
-          <!-- Country House 02 -->
-          <div onclick="openProjectGallery('countryHouse2')" class="group cursor-pointer rounded-2xl overflow-hidden bg-[#171A21] border border-[#262A34] hover:border-[#C5A065]/60 transition flex flex-col">
-            <div class="relative aspect-[16/10] overflow-hidden">
-              <img src="https://drive.google.com/thumbnail?id=1lZuFLHCt2Ia_kC0kemjhoy6nDs2Fevmq&sz=w1200" alt="Country House 02" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#0F1115]/80 backdrop-blur border border-white/10 text-[10px] font-semibold text-white">8 Photos</span>
-            </div>
-            <div class="p-5 flex items-center justify-between gap-3">
-              <div>
-                <h3 class="text-base font-semibold text-white group-hover:text-[#C5A065] transition">Country House 02</h3>
-                <p data-i18n="projCH2Sub" class="text-xs text-[#9CA3AF] mt-0.5">Pool deck, timber &amp; daylight study</p>
-              </div>
-              <div class="w-9 h-9 rounded-full border border-[#262A34] group-hover:border-[#C5A065] flex items-center justify-center text-[#9CA3AF] group-hover:text-[#C5A065] transition shrink-0">
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </div>
-            </div>
-          </div>
-
-          <!-- Rodoviária Colon -->
-          <div onclick="openProjectGallery('rodoviariaColon')" class="group cursor-pointer rounded-2xl overflow-hidden bg-[#171A21] border border-[#262A34] hover:border-[#C5A065]/60 transition flex flex-col">
-            <div class="relative aspect-[16/10] overflow-hidden">
-              <img src="https://drive.google.com/thumbnail?id=1MhuZcCjyQdVFcHIRvwmVZ5C7YGXeDzKu&sz=w1200" alt="Rodoviária Colon" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#0F1115]/80 backdrop-blur border border-white/10 text-[10px] font-semibold text-white">2 Photos</span>
-            </div>
-            <div class="p-5 flex items-center justify-between gap-3">
-              <div>
-                <h3 class="text-base font-semibold text-white group-hover:text-[#C5A065] transition">Rodoviária Colon</h3>
-                <p data-i18n="projRodSub" class="text-xs text-[#9CA3AF] mt-0.5">Commercial &amp; urban infrastructure</p>
-              </div>
-              <div class="w-9 h-9 rounded-full border border-[#262A34] group-hover:border-[#C5A065] flex items-center justify-center text-[#9CA3AF] group-hover:text-[#C5A065] transition shrink-0">
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </div>
-            </div>
-          </div>
-
-          <!-- Instituto CUIDA -->
-          <div onclick="openProjectGallery('institutoCuida')" class="group cursor-pointer rounded-2xl overflow-hidden bg-[#171A21] border border-[#262A34] hover:border-[#C5A065]/60 transition flex flex-col">
-            <div class="relative aspect-[16/10] overflow-hidden">
-              <img src="https://drive.google.com/thumbnail?id=1er2p9mhTFJB3n07bEUvFo5VDjnHJkZpC&sz=w1200" alt="Instituto CUIDA" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#0F1115]/80 backdrop-blur border border-white/10 text-[10px] font-semibold text-white">4 Photos</span>
-            </div>
-            <div class="p-5 flex items-center justify-between gap-3">
-              <div>
-                <h3 class="text-base font-semibold text-white group-hover:text-[#C5A065] transition">Instituto CUIDA</h3>
-                <p data-i18n="projCuidaSub" class="text-xs text-[#9CA3AF] mt-0.5">Institutional architecture &amp; facade</p>
-              </div>
-              <div class="w-9 h-9 rounded-full border border-[#262A34] group-hover:border-[#C5A065] flex items-center justify-center text-[#9CA3AF] group-hover:text-[#C5A065] transition shrink-0">
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </div>
-            </div>
-          </div>
-
-          <!-- Summit Residential -->
-          <div onclick="openProjectGallery('summitResidential')" class="group cursor-pointer rounded-2xl overflow-hidden bg-[#171A21] border border-[#262A34] hover:border-[#C5A065]/60 transition flex flex-col md:col-span-2 lg:col-span-1">
-            <div class="relative aspect-[16/10] overflow-hidden">
-              <img src="https://drive.google.com/thumbnail?id=1ncn_Cu0vfHZb0EDMJXsjm3GWV2ez-Kht&sz=w1200" alt="Summit Residential" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#0F1115]/80 backdrop-blur border border-white/10 text-[10px] font-semibold text-white">2 Photos</span>
-            </div>
-            <div class="p-5 flex items-center justify-between gap-3">
-              <div>
-                <h3 class="text-base font-semibold text-white group-hover:text-[#C5A065] transition">Summit Residential</h3>
-                <p data-i18n="projSumSub" class="text-xs text-[#9CA3AF] mt-0.5">Multi-unit residential visualization</p>
-              </div>
-              <div class="w-9 h-9 rounded-full border border-[#262A34] group-hover:border-[#C5A065] flex items-center justify-center text-[#9CA3AF] group-hover:text-[#C5A065] transition shrink-0">
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              <div class="min-w-0 flex-1">
+                <div class="text-[9px] font-bold uppercase tracking-wider text-[#C5A065]">360° Tour</div>
+                <div class="text-xs font-semibold text-white truncate">SCLTA Apartment</div>
               </div>
             </div>
           </div>
@@ -586,259 +320,7 @@
       </div>
     </section>
 
-    <!-- 4. 360° VR VISUALIZATION (SECOND PRODUCT) -->
-    <section id="vr" class="py-20 lg:py-28 border-t border-[#262A34]/60 bg-[#12141A] relative overflow-hidden">
-      <div class="pointer-events-none absolute inset-0 z-0">
-        <img
-          src="https://drive.google.com/thumbnail?id=1cnc9EWQjqAj3wdXnSRXsvUusr8fqBR6U&sz=w1800"
-          alt="VR architectural background"
-          loading="lazy"
-          class="w-full h-full object-cover opacity-20"
-        />
-        <div class="absolute inset-0 bg-gradient-to-b from-[#12141A] via-[#12141A]/75 to-[#12141A]"></div>
-      </div>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div class="lg:col-span-6 space-y-6 reveal">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C5A065]/10 border border-[#C5A065]/35 text-[11px] font-semibold uppercase tracking-wider text-[#C5A065]">
-              <i data-lucide="glasses" class="w-3.5 h-3.5"></i>
-              <span data-i18n="vrEyebrow">Second Product</span>
-            </div>
-            <h2 data-i18n="vrTitle" class="font-serif-display text-3xl sm:text-4xl lg:text-5xl text-white">360° VR Visualization</h2>
-            <p data-i18n="vrSub" class="text-sm sm:text-base text-[#D1D5DB] leading-relaxed">
-              A complementary panoramic experience designed for VR headsets. Clients observe photorealistic architectural spaces from an immersive 360° perspective simply by moving their head.
-            </p>
-
-            <div class="rounded-2xl bg-[#171A21]/95 border border-[#262A34] p-5 space-y-3">
-              <div class="flex items-start gap-3 text-sm text-[#D1D5DB]">
-                <i data-lucide="check" class="w-4 h-4 text-[#C5A065] shrink-0 mt-0.5"></i>
-                <span data-i18n="vrPt1">True-scale 360° panoramic observation inside VR headsets.</span>
-              </div>
-              <div class="flex items-start gap-3 text-sm text-[#D1D5DB]">
-                <i data-lucide="check" class="w-4 h-4 text-[#C5A065] shrink-0 mt-0.5"></i>
-                <span data-i18n="vrPt2">Zero object manipulation or complex game-engine setup required.</span>
-              </div>
-              <div class="flex items-start gap-3 text-sm text-[#D1D5DB]">
-                <i data-lucide="check" class="w-4 h-4 text-[#C5A065] shrink-0 mt-0.5"></i>
-                <span data-i18n="vrPt3">Ideal for studio presentations and client design approvals.</span>
-              </div>
-            </div>
-
-            <button type="button" onclick="openPanoeeModal()" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C5A065] hover:bg-[#D6B784] text-[#0F1115] text-sm font-semibold transition">
-              <i data-lucide="glasses" class="w-4 h-4"></i>
-              <span data-i18n="vrCta">Preview 360° Panoramic View</span>
-            </button>
-          </div>
-
-          <div class="lg:col-span-6 reveal" style="transition-delay: 120ms;">
-            <div class="relative rounded-2xl overflow-hidden border border-[#C5A065]/35 bg-[#171A21] shadow-2xl aspect-[16/10]">
-              <img
-                src="https://drive.google.com/thumbnail?id=1H50YdvwpC1X8cxk7DZztgSQPmluhdCCs&sz=w1600"
-                alt="360° Panoramic VR Visualization"
-                loading="lazy"
-                class="w-full h-full object-cover"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0F1115]/80 via-transparent to-transparent"></div>
-              <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-4">
-                <div>
-                  <span data-i18n="vrBadge" class="inline-block px-3 py-1 rounded-full bg-[#0F1115]/85 border border-[#C5A065]/40 text-[10px] font-bold uppercase tracking-wider text-[#C5A065] mb-1">Panoramic VR Ready</span>
-                  <p data-i18n="vrCaption" class="text-xs sm:text-sm text-white font-medium">Head-tracking 360° architectural observation</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. ADDITIONAL SERVICES -->
-    <section id="services" class="py-20 lg:py-24 border-t border-[#262A34]/60 bg-[#0F1115] relative overflow-hidden">
-      <div class="pointer-events-none absolute inset-0 z-0">
-        <img
-          src="https://drive.google.com/thumbnail?id=1xVK5pblAn-CZcExMBUdJy94XycgyRIlF&sz=w1800"
-          alt="Services background"
-          loading="lazy"
-          class="w-full h-full object-cover opacity-20"
-        />
-        <div class="absolute inset-0 bg-gradient-to-b from-[#0F1115] via-[#0F1115]/75 to-[#0F1115]"></div>
-      </div>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="max-w-2xl mb-12 reveal">
-          <span data-i18n="srvEyebrow" class="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A065]">Additional Services</span>
-          <h2 data-i18n="srvTitle" class="font-serif-display text-3xl sm:text-4xl text-white mt-2">Supporting services behind every experience.</h2>
-          <p data-i18n="srvSub" class="text-sm sm:text-base text-[#9CA3AF] mt-3">Resources that enable the creation of your immersive 360° tours and presentations.</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
-          <div class="rounded-2xl p-6 bg-[#171A21]/95 border border-[#262A34] hover:border-[#C5A065]/40 transition space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-[#C5A065]/10 border border-[#C5A065]/30 flex items-center justify-center text-[#C5A065]">
-              <i data-lucide="image" class="w-5 h-5"></i>
-            </div>
-            <h3 data-i18n="addSrv1Title" class="text-base font-semibold text-white">Photorealistic Rendering</h3>
-            <p data-i18n="addSrv1Desc" class="text-xs text-[#9CA3AF] leading-relaxed">High-resolution exterior and interior still images for presentations and marketing.</p>
-          </div>
-
-          <div class="rounded-2xl p-6 bg-[#171A21]/95 border border-[#262A34] hover:border-[#C5A065]/40 transition space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-[#C5A065]/10 border border-[#C5A065]/30 flex items-center justify-center text-[#C5A065]">
-              <i data-lucide="box" class="w-5 h-5"></i>
-            </div>
-            <h3 data-i18n="addSrv2Title" class="text-base font-semibold text-white">3D Modeling</h3>
-            <p data-i18n="addSrv2Desc" class="text-xs text-[#9CA3AF] leading-relaxed">Clean architectural geometry built in SketchUp with accurate proportions and details.</p>
-          </div>
-
-          <div class="rounded-2xl p-6 bg-[#171A21]/95 border border-[#262A34] hover:border-[#C5A065]/40 transition space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-[#C5A065]/10 border border-[#C5A065]/30 flex items-center justify-center text-[#C5A065]">
-              <i data-lucide="layers" class="w-5 h-5"></i>
-            </div>
-            <h3 data-i18n="addSrv3Title" class="text-base font-semibold text-white">CAD to 3D Conversion</h3>
-            <p data-i18n="addSrv3Desc" class="text-xs text-[#9CA3AF] leading-relaxed">Transforming 2D floor plans and technical drawings into structured 3D environments.</p>
-          </div>
-
-          <div class="rounded-2xl p-6 bg-[#171A21]/95 border border-[#262A34] hover:border-[#C5A065]/40 transition space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-[#C5A065]/10 border border-[#C5A065]/30 flex items-center justify-center text-[#C5A065]">
-              <i data-lucide="sparkles" class="w-5 h-5"></i>
-            </div>
-            <h3 data-i18n="addSrv4Title" class="text-base font-semibold text-white">Rendering from Existing Models</h3>
-            <p data-i18n="addSrv4Desc" class="text-xs text-[#9CA3AF] leading-relaxed">Lighting, PBR materials, vegetation, and final pass from your existing 3D files.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. WHO WE WORK WITH -->
-    <section id="who" class="py-16 lg:py-24 border-t border-[#262A34]/60 bg-[#12141A] relative overflow-hidden">
-      <div class="pointer-events-none absolute inset-0 z-0">
-        <img
-          src="https://drive.google.com/thumbnail?id=1MhuZcCjyQdVFcHIRvwmVZ5C7YGXeDzKu&sz=w1800"
-          alt="Who we work with background"
-          loading="lazy"
-          class="w-full h-full object-cover opacity-20"
-        />
-        <div class="absolute inset-0 bg-gradient-to-b from-[#12141A] via-[#12141A]/75 to-[#12141A]"></div>
-      </div>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div class="lg:col-span-7 space-y-8">
-            <div class="reveal">
-              <span data-i18n="whoEyebrow" class="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A065]">Who We Work With</span>
-              <h2 data-i18n="whoTitle" class="font-serif-display text-3xl sm:text-4xl text-white mt-2">Built for teams that sell spaces before they are built.</h2>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="reveal rounded-2xl p-5 bg-[#171A21]/95 border border-[#262A34] hover:border-[#C5A065]/50 transition space-y-3">
-                <div class="w-10 h-10 rounded-xl bg-[#C5A065]/10 border border-[#C5A065]/30 flex items-center justify-center text-[#C5A065]">
-                  <i data-lucide="compass" class="w-5 h-5"></i>
-                </div>
-                <h3 data-i18n="who1Title" class="text-base font-semibold text-white">Architecture Studios</h3>
-                <p data-i18n="who1Desc" class="text-xs text-[#9CA3AF] leading-relaxed">Immersive 360° walkthroughs and stills to present concepts and speed up client sign-offs.</p>
-              </div>
-
-              <div class="reveal rounded-2xl p-5 bg-[#171A21]/95 border border-[#262A34] hover:border-[#C5A065]/50 transition space-y-3">
-                <div class="w-10 h-10 rounded-xl bg-[#C5A065]/10 border border-[#C5A065]/30 flex items-center justify-center text-[#C5A065]">
-                  <i data-lucide="building-2" class="w-5 h-5"></i>
-                </div>
-                <h3 data-i18n="who2Title" class="text-base font-semibold text-white">Real Estate Developers</h3>
-                <p data-i18n="who2Desc" class="text-xs text-[#9CA3AF] leading-relaxed">Interactive tours and visuals designed to boost pre-sales and investor confidence.</p>
-              </div>
-
-              <div class="reveal rounded-2xl p-5 bg-[#171A21]/95 border border-[#262A34] hover:border-[#C5A065]/50 transition space-y-3">
-                <div class="w-10 h-10 rounded-xl bg-[#C5A065]/10 border border-[#C5A065]/30 flex items-center justify-center text-[#C5A065]">
-                  <i data-lucide="armchair" class="w-5 h-5"></i>
-                </div>
-                <h3 data-i18n="who3Title" class="text-base font-semibold text-white">Interior Designers</h3>
-                <p data-i18n="who3Desc" class="text-xs text-[#9CA3AF] leading-relaxed">Accurate lighting, joinery, and material studies that let homeowners experience every detail.</p>
-              </div>
-
-              <div class="reveal rounded-2xl p-5 bg-[#171A21]/95 border border-[#262A34] hover:border-[#C5A065]/50 transition space-y-3">
-                <div class="w-10 h-10 rounded-xl bg-[#C5A065]/10 border border-[#C5A065]/30 flex items-center justify-center text-[#C5A065]">
-                  <i data-lucide="hard-hat" class="w-5 h-5"></i>
-                </div>
-                <h3 data-i18n="who4Title" class="text-base font-semibold text-white">Construction Companies</h3>
-                <p data-i18n="who4Desc" class="text-xs text-[#9CA3AF] leading-relaxed">Clear 3D visualizations that align teams, validate finishes, and reduce costly site revisions.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5 reveal">
-            <div class="relative rounded-2xl overflow-hidden border border-[#262A34] bg-[#171A21] shadow-2xl aspect-[4/5]">
-              <img
-                src="https://drive.google.com/thumbnail?id=1ncn_Cu0vfHZb0EDMJXsjm3GWV2ez-Kht&sz=w1400"
-                alt="Summit Residential Visualization"
-                loading="lazy"
-                class="w-full h-full object-cover hover:scale-105 transition duration-700"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. WORKFLOW (5 STEPS) -->
-    <section id="workflow" class="py-20 lg:py-28 border-t border-[#262A34]/60 bg-[#0F1115]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-14 reveal">
-          <span data-i18n="storyEyebrow" class="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A065]">Workflow</span>
-          <h2 data-i18n="storyTitle" class="font-serif-display text-3xl sm:text-4xl text-white mt-2">From architectural files to immersive presentation.</h2>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div class="lg:col-span-5 space-y-3">
-            <div class="story-step active p-5 rounded-r-xl" data-step="0" onclick="activateStoryStep(0)">
-              <span class="text-xs font-mono text-[#C5A065]">01</span>
-              <h3 data-i18n="wf1Title" class="text-base sm:text-lg font-semibold text-white mt-0.5">Project Submission</h3>
-              <p data-i18n="wf1Desc" class="text-xs sm:text-sm text-[#9CA3AF] mt-1.5 leading-relaxed">Receiving CAD plans, 3D models, or architectural project files.</p>
-            </div>
-            <div class="story-step p-5 rounded-r-xl" data-step="1" onclick="activateStoryStep(1)">
-              <span class="text-xs font-mono text-[#C5A065]">02</span>
-              <h3 data-i18n="wf2Title" class="text-base sm:text-lg font-semibold text-[#D1D5DB] mt-0.5">3D Preparation</h3>
-              <p data-i18n="wf2Desc" class="text-xs sm:text-sm text-[#9CA3AF] mt-1.5 leading-relaxed">Preparing geometry, materials, lighting, and surrounding environment.</p>
-            </div>
-            <div class="story-step p-5 rounded-r-xl" data-step="2" onclick="activateStoryStep(2)">
-              <span class="text-xs font-mono text-[#C5A065]">03</span>
-              <h3 data-i18n="wf3Title" class="text-base sm:text-lg font-semibold text-[#D1D5DB] mt-0.5">Photorealistic Visualization</h3>
-              <p data-i18n="wf3Desc" class="text-xs sm:text-sm text-[#9CA3AF] mt-1.5 leading-relaxed">Producing architectural still images and high-resolution 360° panoramas.</p>
-            </div>
-            <div class="story-step p-5 rounded-r-xl" data-step="3" onclick="activateStoryStep(3)">
-              <span class="text-xs font-mono text-[#C5A065]">04</span>
-              <h3 data-i18n="wf4Title" class="text-base sm:text-lg font-semibold text-[#D1D5DB] mt-0.5">Immersive Experience Development</h3>
-              <p data-i18n="wf4Desc" class="text-xs sm:text-sm text-[#9CA3AF] mt-1.5 leading-relaxed">Organizing panoramas, room navigation, hotspots, and the 360° tour.</p>
-            </div>
-            <div class="story-step p-5 rounded-r-xl" data-step="4" onclick="activateStoryStep(4)">
-              <span class="text-xs font-mono text-[#C5A065]">05</span>
-              <h3 data-i18n="wf5Title" class="text-base sm:text-lg font-semibold text-[#D1D5DB] mt-0.5">Final Delivery</h3>
-              <p data-i18n="wf5Desc" class="text-xs sm:text-sm text-[#9CA3AF] mt-1.5 leading-relaxed">Delivering shareable links and assets ready for client presentations.</p>
-            </div>
-          </div>
-
-          <div class="lg:col-span-7 lg:sticky lg:top-28">
-            <div class="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#262A34] bg-[#171A21] shadow-2xl">
-              <img
-                id="storyImage"
-                src="https://drive.google.com/thumbnail?id=1azbXFt14_B6DbwFRXVgbZNAFGYiHiDBA&sz=w1600"
-                alt="Workflow stage preview"
-                loading="lazy"
-                class="w-full h-full object-cover transition-all duration-700"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0F1115]/85 via-transparent to-transparent"></div>
-              <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-4">
-                <div>
-                  <span id="storyBadge" class="inline-block px-3 py-1 rounded-full bg-[#C5A065] text-[#0F1115] text-[10px] font-bold uppercase tracking-wider mb-1.5">Step 01</span>
-                  <h4 id="storyStageLabel" class="text-base sm:text-lg font-semibold text-white">Project Submission</h4>
-                </div>
-                <button type="button" id="storyActionBtn" onclick="openPanoeeModal()" class="hidden px-4 py-2 rounded-full bg-[#C5A065] text-[#0F1115] text-xs font-semibold">
-                  Open 360°
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. BEFORE / AFTER COMPARISON SLIDER -->
+    <!-- BEFORE / AFTER COMPARISON SLIDER -->
     <section id="compare" class="py-20 lg:py-28 border-t border-[#262A34]/60 bg-[#12141A]">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12 reveal">
@@ -847,116 +329,347 @@
           <p data-i18n="compareSub" class="text-sm sm:text-base text-[#9CA3AF] mt-3">Drag the divider to compare the raw SketchUp modeling with the final D5 Render pass.</p>
         </div>
 
-        <div class="relative reveal">
-          <button type="button" onclick="changeCompareSlide(-1)" class="absolute -left-2 sm:-left-6 lg:-left-14 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#171A21]/90 hover:bg-[#C5A065] border border-[#262A34] hover:border-[#C5A065] text-white hover:text-[#0F1115] flex items-center justify-center shadow-xl transition" aria-label="Previous comparison">
-            <i data-lucide="chevron-left" class="w-5 h-5"></i>
-          </button>
-
-          <button type="button" onclick="changeCompareSlide(1)" class="absolute -right-2 sm:-right-6 lg:-right-14 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#171A21]/90 hover:bg-[#C5A065] border border-[#262A34] hover:border-[#C5A065] text-white hover:text-[#0F1115] flex items-center justify-center shadow-xl transition" aria-label="Next comparison">
-            <i data-lucide="chevron-right" class="w-5 h-5"></i>
-          </button>
-
-          <div class="compare-container shadow-2xl border border-[#262A34]" id="compareContainer">
-            <div class="relative w-full h-full">
-              <img id="compareAfterImg" src="https://drive.google.com/thumbnail?id=1lZuFLHCt2Ia_kC0kemjhoy6nDs2Fevmq&sz=w2000" alt="D5 Render" loading="lazy" style="object-position: center 10%;" />
-              <span data-i18n="labelAfter" class="absolute top-4 right-4 z-[5] px-3 py-1.5 rounded-full bg-[#0F1115]/85 backdrop-blur border border-[#C5A065]/40 text-[10px] font-bold uppercase tracking-wider text-[#F3F4F6]">D5 Render</span>
-            </div>
-
-            <div class="compare-before" id="compareBefore">
-              <img id="compareBeforeImg" src="https://drive.google.com/thumbnail?id=1azbXFt14_B6DbwFRXVgbZNAFGYiHiDBA&sz=w2000" alt="SketchUp Model" loading="lazy" class="max-w-none" />
-              <span data-i18n="labelBefore" class="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-[#0F1115]/85 backdrop-blur border border-white/20 text-[10px] font-bold uppercase tracking-wider text-white whitespace-nowrap">SketchUp Model</span>
-            </div>
-
-            <div class="compare-handle" id="compareHandle" aria-label="Drag to compare">
-              <i data-lucide="move-horizontal" class="w-5 h-5"></i>
-            </div>
-          </div>
-
-          <div class="mt-5 flex flex-col items-center gap-2.5">
-            <span id="compareSlideLabel" class="text-xs font-medium tracking-wider uppercase text-[#C5A065]">Country House 02</span>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="setCompareSlide(0)" class="compare-dot w-6 h-2 rounded-full bg-[#C5A065] transition-all" aria-label="Slide 1"></button>
-              <button type="button" onclick="setCompareSlide(1)" class="compare-dot w-2 h-2 rounded-full bg-[#262A34] hover:bg-[#9CA3AF] transition-all" aria-label="Slide 2"></button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. ABOUT -->
-    <section id="about" class="py-20 lg:py-28 border-t border-[#262A34]/60 bg-[#0F1115]">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
-        <div class="lg:col-span-5">
-          <div class="relative rounded-2xl overflow-hidden border border-[#262A34] bg-[#171A21] aspect-[4/5] shadow-2xl">
+        <div class="compare-container shadow-2xl border border-[#262A34] reveal" id="compareContainer">
+          <!-- Back Layer: D5 Render -->
+          <div class="relative w-full h-full">
             <img
-              src="https://drive.google.com/thumbnail?id=1q9K1I1lcCWSpyUh61kGBJxB9gEPpLBvN&sz=w1200"
-              alt="Gabriel Fernandes — Gabe Studio 3D"
-              loading="lazy"
-              class="w-full h-full object-cover object-top"
+              src="https://drive.google.com/thumbnail?id=1lZuFLHCt2Ia_kC0kemjhoy6nDs2Fevmq&sz=w2000"
+              alt="D5 Render"
+              style="object-position: center 10%;"
             />
+            <span data-i18n="labelAfter" class="absolute top-4 right-4 z-[5] px-3 py-1.5 rounded-full bg-[#0F1115]/85 backdrop-blur border border-[#C5A065]/40 text-[10px] font-bold uppercase tracking-wider text-[#F3F4F6]">
+              D5 Render
+            </span>
           </div>
-        </div>
-        <div class="lg:col-span-7 space-y-6">
-          <span data-i18n="aboutEyebrow" class="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A065]">About</span>
-          <h2 data-i18n="aboutTitle" class="font-serif-display text-3xl sm:text-4xl text-white">Hi, I'm Gabriel Fernandes.</h2>
-          <p data-i18n="aboutText" class="text-sm sm:text-base text-[#D1D5DB] leading-relaxed">
-            I'm an architect and immersive visualization specialist helping architecture studios, developers, and interior designers present spaces before they are built. Working remotely from Brazil with studios worldwide, I specialize in interactive 360° virtual tours, panoramic VR visualization, and photorealistic architectural presentation.
-          </p>
-          <div class="flex flex-wrap gap-2.5 pt-2">
-            <span class="px-3.5 py-1.5 rounded-full bg-[#171A21] border border-[#262A34] text-xs font-medium text-[#D1D5DB]">Interactive 360° Tours</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-[#171A21] border border-[#262A34] text-xs font-medium text-[#D1D5DB]">360° VR Visualization</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-[#171A21] border border-[#262A34] text-xs font-medium text-[#D1D5DB]">SketchUp</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-[#171A21] border border-[#262A34] text-xs font-medium text-[#D1D5DB]">D5 Render</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-[#171A21] border border-[#262A34] text-xs font-medium text-[#D1D5DB]">Panoee</span>
+
+          <!-- Front Clipped Layer: SketchUp Model -->
+          <div class="compare-before" id="compareBefore">
+            <img
+              id="compareBeforeImg"
+              src="https://drive.google.com/thumbnail?id=1azbXFt14_B6DbwFRXVgbZNAFGYiHiDBA&sz=w2000"
+              alt="SketchUp Model"
+              class="max-w-none"
+            />
+            <span data-i18n="labelBefore" class="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-[#0F1115]/85 backdrop-blur border border-white/20 text-[10px] font-bold uppercase tracking-wider text-white whitespace-nowrap">
+              SketchUp Model
+            </span>
+          </div>
+
+          <!-- Handle -->
+          <div class="compare-handle" id="compareHandle" aria-label="Drag to compare">
+            <i data-lucide="move-horizontal" class="w-5 h-5"></i>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 10. CONTACT -->
-    <section id="contact" class="py-20 lg:py-24 border-t border-[#262A34]/60 bg-[#12141A] relative overflow-hidden">
+    <!-- SELECTED WORK -->
+    <section id="projects" class="py-20 lg:py-28 border-t border-[#262A34]/60 bg-[#0F1115]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+          <div>
+            <span data-i18n="workEyebrow" class="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A065]">Portfolio</span>
+            <h2 data-i18n="workTitle" class="font-serif-display text-3xl sm:text-4xl text-white mt-2">Selected Projects</h2>
+          </div>
+          <p data-i18n="workSub" class="text-sm text-[#9CA3AF] max-w-md">Residential and commercial visualizations delivered remotely for architecture studios and builders.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Project 0A: Modern House 01 -->
+          <article onclick="openProjectGallery('modernHouse1')" class="reveal group rounded-2xl overflow-hidden bg-[#171A21] border border-[#262A34] hover:border-[#C5A065]/50 transition cursor-pointer">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img
+                src="https://drive.google.com/thumbnail?id=1rUzVlyqnCyokDS1ziBX6JFYeRpSP4N8e&sz=w1200"
+                alt="Modern House 01"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0F1115]/80 text-[10px] font-semibold text-[#C5A065] uppercase tracking-wider">Modern</span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-[#0F1115]/85 border border-white/10 text-[10px] font-medium text-white flex items-center gap-1">
+                <i data-lucide="images" class="w-3 h-3 text-[#C5A065]"></i>
+                3 photos
+              </span>
+            </div>
+            <div class="p-5 space-y-2">
+              <h3 class="text-base font-semibold text-white">Modern House 01</h3>
+              <p data-i18n="projM1Desc" class="text-xs text-[#9CA3AF] leading-relaxed">Contemporary architectural visualization featuring clean volumes, balanced natural light, and photorealistic materials.</p>
+            </div>
+          </article>
+
+          <!-- Project 0B: Modern House 02 -->
+          <article onclick="openProjectGallery('modernHouse2')" class="reveal group rounded-2xl overflow-hidden bg-[#171A21] border border-[#262A34] hover:border-[#C5A065]/50 transition cursor-pointer">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img
+                src="https://drive.google.com/thumbnail?id=1XXAuycus8ntM3gFL4f9libeFHJYXRAgR&sz=w1200"
+                alt="Modern House 02"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0F1115]/80 text-[10px] font-semibold text-[#C5A065] uppercase tracking-wider">Modern</span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-[#0F1115]/85 border border-white/10 text-[10px] font-medium text-white flex items-center gap-1">
+                <i data-lucide="images" class="w-3 h-3 text-[#C5A065]"></i>
+                3 photos
+              </span>
+            </div>
+            <div class="p-5 space-y-2">
+              <h3 class="text-base font-semibold text-white">Modern House 02</h3>
+              <p data-i18n="projM2Desc" class="text-xs text-[#9CA3AF] leading-relaxed">Minimalist residential exterior render series designed for high-impact client presentations and approvals.</p>
+            </div>
+          </article>
+
+          <!-- Project 1: Country House -->
+          <article onclick="openProjectGallery('countryHouse1')" class="reveal group rounded-2xl overflow-hidden bg-[#171A21] border border-[#262A34] hover:border-[#C5A065]/50 transition cursor-pointer">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img
+                src="https://drive.google.com/thumbnail?id=1_zdYZ6ojkFnhbJbKqVdzXLzfZq1_4WQd&sz=w1200"
+                alt="Country House"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0F1115]/80 text-[10px] font-semibold text-[#C5A065] uppercase tracking-wider">Exterior</span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-[#0F1115]/85 border border-white/10 text-[10px] font-medium text-white flex items-center gap-1">
+                <i data-lucide="images" class="w-3 h-3 text-[#C5A065]"></i>
+                5 photos
+              </span>
+            </div>
+            <div class="p-5 space-y-2">
+              <h3 class="text-base font-semibold text-white">Country House</h3>
+              <p data-i18n="proj1Desc" class="text-xs text-[#9CA3AF] leading-relaxed">Photorealistic residential visualization featuring natural materials, warm lighting, and rural landscape integration.</p>
+            </div>
+          </article>
+
+          <!-- Project 2: Country House 02 -->
+          <article onclick="openProjectGallery('countryHouse2')" class="reveal group rounded-2xl overflow-hidden bg-[#171A21] border border-[#262A34] hover:border-[#C5A065]/50 transition cursor-pointer">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img
+                src="https://drive.google.com/thumbnail?id=1lZuFLHCt2Ia_kC0kemjhoy6nDs2Fevmq&sz=w1200"
+                alt="Country House 02"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                style="object-position: center 15%;"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0F1115]/80 text-[10px] font-semibold text-[#C5A065] uppercase tracking-wider">Archviz</span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-[#0F1115]/85 border border-white/10 text-[10px] font-medium text-white flex items-center gap-1">
+                <i data-lucide="images" class="w-3 h-3 text-[#C5A065]"></i>
+                8 photos
+              </span>
+            </div>
+            <div class="p-5 space-y-2">
+              <h3 class="text-base font-semibold text-white">Country House 02</h3>
+              <p data-i18n="proj2Desc" class="text-xs text-[#9CA3AF] leading-relaxed">Complete SketchUp modeling and D5 Render series exploring pool deck, timber facade, and twilight ambiance.</p>
+            </div>
+          </article>
+
+          <!-- Project 3: Interactive 360° -->
+          <article onclick="openPanoeeModal()" class="reveal group rounded-2xl overflow-hidden bg-[#171A21] border border-[#262A34] hover:border-[#C5A065]/50 transition cursor-pointer">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img
+                src="https://drive.google.com/thumbnail?id=10J5sd9nb6UKgXGlc91APjwqM81rvq-hj&sz=w1200"
+                alt="Interactive 360° Interior"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#C5A065] text-[#0F1115] text-[10px] font-bold uppercase tracking-wider">360° &amp; VR</span>
+            </div>
+            <div class="p-5 space-y-2">
+              <h3 class="text-base font-semibold text-white">Interactive 360° Experience</h3>
+              <p data-i18n="proj3Desc" class="text-xs text-[#9CA3AF] leading-relaxed">Multi-scene virtual walkthrough built for instant sharing on mobile, desktop, and VR headsets like Meta Quest.</p>
+            </div>
+          </article>
+
+          <!-- Project 3B: SCLTA Apartment (360° Tour) -->
+          <article onclick="openPanoeeModal('https://tour.panoee.net/6b32acad1dfafb522fe2c6bf')" class="reveal group rounded-2xl overflow-hidden bg-[#171A21] border border-[#262A34] hover:border-[#C5A065]/50 transition cursor-pointer">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img
+                src="https://drive.google.com/thumbnail?id=1H50YdvwpC1X8cxk7DZztgSQPmluhdCCs&sz=w1200"
+                alt="SCLTA Apartment"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#C5A065] text-[#0F1115] text-[10px] font-bold uppercase tracking-wider">360° &amp; VR</span>
+            </div>
+            <div class="p-5 space-y-2">
+              <h3 class="text-base font-semibold text-white">SCLTA Apartment</h3>
+              <p data-i18n="projScltaDesc" class="text-xs text-[#9CA3AF] leading-relaxed">Interactive 360° virtual walkthrough ready for desktop, mobile, and VR headsets like Meta Quest.</p>
+            </div>
+          </article>
+
+          <!-- Project 3C: Sarasota House (360° Tour) -->
+          <article onclick="openPanoeeModal('https://tour.panoee.net/6b32c3736ea255061f37351b')" class="reveal group rounded-2xl overflow-hidden bg-[#171A21] border border-[#262A34] hover:border-[#C5A065]/50 transition cursor-pointer">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img
+                src="https://drive.google.com/thumbnail?id=1cFinsYyURSRYB_QZpKqLHEM3BS4xlEiT&sz=w1200"
+                alt="Sarasota House"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#C5A065] text-[#0F1115] text-[10px] font-bold uppercase tracking-wider">360° &amp; VR</span>
+            </div>
+            <div class="p-5 space-y-2">
+              <h3 class="text-base font-semibold text-white">Sarasota House</h3>
+              <p data-i18n="projSarasotaDesc" class="text-xs text-[#9CA3AF] leading-relaxed">Interactive 360° virtual walkthrough ready for desktop, mobile, and VR headsets like Meta Quest.</p>
+            </div>
+          </article>
+
+          <!-- Project 4: Rodoviária Colon -->
+          <article onclick="openProjectGallery('rodoviariaColon')" class="reveal group rounded-2xl overflow-hidden bg-[#171A21] border border-[#262A34] hover:border-[#C5A065]/50 transition cursor-pointer">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img
+                src="https://drive.google.com/thumbnail?id=1MhuZcCjyQdVFcHIRvwmVZ5C7YGXeDzKu&sz=w1200"
+                alt="Rodoviária Colon"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0F1115]/80 text-[10px] font-semibold text-[#C5A065] uppercase tracking-wider">Commercial</span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-[#0F1115]/85 border border-white/10 text-[10px] font-medium text-white flex items-center gap-1">
+                <i data-lucide="images" class="w-3 h-3 text-[#C5A065]"></i>
+                2 photos
+              </span>
+            </div>
+            <div class="p-5 space-y-2">
+              <h3 class="text-base font-semibold text-white">Rodoviária Colon</h3>
+              <p data-i18n="proj4Desc" class="text-xs text-[#9CA3AF] leading-relaxed">Public transit terminal visualization highlighting circulation flow, canopy structure, and urban context.</p>
+            </div>
+          </article>
+
+          <!-- Project 5: Instituto CUIDA -->
+          <article onclick="openProjectGallery('institutoCuida')" class="reveal group rounded-2xl overflow-hidden bg-[#171A21] border border-[#262A34] hover:border-[#C5A065]/50 transition cursor-pointer">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img
+                src="https://drive.google.com/thumbnail?id=1er2p9mhTFJB3n07bEUvFo5VDjnHJkZpC&sz=w1200"
+                alt="Instituto CUIDA"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0F1115]/80 text-[10px] font-semibold text-[#C5A065] uppercase tracking-wider">Institutional</span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-[#0F1115]/85 border border-white/10 text-[10px] font-medium text-white flex items-center gap-1">
+                <i data-lucide="images" class="w-3 h-3 text-[#C5A065]"></i>
+                4 photos
+              </span>
+            </div>
+            <div class="p-5 space-y-2">
+              <h3 class="text-base font-semibold text-white">Instituto CUIDA</h3>
+              <p data-i18n="proj5Desc" class="text-xs text-[#9CA3AF] leading-relaxed">Healthcare and institutional visualization focused on welcoming daylight, clean materiality, and spatial clarity.</p>
+            </div>
+          </article>
+
+          <!-- Project 6: Summit Residential -->
+          <article onclick="openProjectGallery('summitResidential')" class="reveal group rounded-2xl overflow-hidden bg-[#171A21] border border-[#262A34] hover:border-[#C5A065]/50 transition cursor-pointer">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img
+                src="https://drive.google.com/thumbnail?id=1ncn_Cu0vfHZb0EDMJXsjm3GWV2ez-Kht&sz=w1200"
+                alt="Summit Residential"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0F1115]/80 text-[10px] font-semibold text-[#C5A065] uppercase tracking-wider">Residential</span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-[#0F1115]/85 border border-white/10 text-[10px] font-medium text-white flex items-center gap-1">
+                <i data-lucide="images" class="w-3 h-3 text-[#C5A065]"></i>
+                2 photos
+              </span>
+            </div>
+            <div class="p-5 space-y-2">
+              <h3 class="text-base font-semibold text-white">Summit Residential</h3>
+              <p data-i18n="proj6Desc" class="text-xs text-[#9CA3AF] leading-relaxed">Contemporary residential architectural visualization crafted for real estate marketing and investor decks.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / BIO -->
+    <section id="about" class="py-20 lg:py-28 border-t border-[#262A34]/60 bg-[#12141A]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-center reveal">
+          <!-- Photo -->
+          <div class="md:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-sm aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#C5A065]/50 shadow-2xl">
+              <img
+                src="https://drive.google.com/thumbnail?id=1q9K1I1lcCWSpyUh61kGBJxB9gEPpLBvN&sz=w1200"
+                alt="Gabriel | Gabe Studio 3D"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+          </div>
+
+          <!-- Bio Copy -->
+          <div class="md:col-span-7 space-y-6">
+            <div>
+              <span data-i18n="aboutEyebrow" class="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A065]">About</span>
+              <h2 class="font-serif-display text-3xl sm:text-4xl text-white mt-2">Gabriel | Gabe Studio 3D</h2>
+            </div>
+
+            <p data-i18n="aboutBio" class="text-sm sm:text-base text-[#D1D5DB] leading-relaxed">
+              Architectural Visualization Specialist with 4 years of experience helping architecture studios and developers turn concepts into clear, photorealistic visuals and interactive 360° tours that accelerate client approvals.
+            </p>
+
+            <!-- Core Skills -->
+            <div class="space-y-3">
+              <h3 data-i18n="skillsTitle" class="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF]">Core Skills</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3.5 py-1.5 rounded-full bg-[#171A21] border border-[#262A34] text-xs text-[#F3F4F6]">SketchUp</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-[#171A21] border border-[#262A34] text-xs text-[#F3F4F6]">D5 Render</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-[#171A21] border border-[#262A34] text-xs text-[#F3F4F6]">360° Virtual Tours</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-[#171A21] border border-[#262A34] text-xs text-[#F3F4F6]">VR / Meta Quest</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-[#171A21] border border-[#262A34] text-xs text-[#F3F4F6]">Panoee</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-[#171A21] border border-[#262A34] text-xs text-[#F3F4F6]">AutoCAD</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-[#171A21] border border-[#262A34] text-xs text-[#F3F4F6]">Post-Production</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-20 lg:py-24 border-t border-[#262A34]/60 bg-[#0F1115] relative overflow-hidden">
       <div class="pointer-events-none absolute inset-0 z-0">
         <img
           src="https://drive.google.com/thumbnail?id=1Hz_P0d0DnaGN6DBHprD7COwKVt8uUvFn&sz=w1800"
           alt="Contact background"
-          loading="lazy"
-          class="w-full h-full object-cover opacity-30"
+          class="w-full h-full object-cover opacity-35"
         />
-        <div class="absolute inset-0 bg-gradient-to-b from-[#12141A] via-[#12141A]/65 to-[#12141A]"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0F1115] via-[#0F1115]/60 to-[#0F1115]"></div>
       </div>
-
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8 reveal relative z-10">
-        <div class="space-y-3">
-          <span data-i18n="contactEyebrow" class="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A065]">Start a Project</span>
-          <h2 data-i18n="contactTitle" class="font-serif-display text-3xl sm:text-5xl text-white">Discuss Your Project</h2>
-          <p data-i18n="contactSub" class="text-sm sm:text-base text-[#D1D5DB] max-w-xl mx-auto">Send your floor plans or 3D model and receive a tailored proposal for your next 360° tour or visualization.</p>
+        <!-- International Clients Badge -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2 rounded-full bg-[#171A21]/90 border border-[#262A34] text-xs text-[#D1D5DB]">
+          <span data-i18n="servingLabel" class="text-[#C5A065] font-medium">Serving clients in</span>
+          <span class="inline-flex items-center gap-1.5">
+            <img src="https://drive.google.com/thumbnail?id=1SUVqMWEMVpMtorDf3FRlxgmyMDreInKg&sz=w100" alt="USA" class="w-4 h-4 rounded-full object-cover shrink-0" />
+            <span data-i18n="countryUSA">USA</span>
+          </span>
+          <span class="text-[#262A34]">•</span>
+          <span class="inline-flex items-center gap-1.5">
+            <img src="https://drive.google.com/thumbnail?id=1Gw0gCjuEBbH0wS-ekov9k0JrwIf6c6Jp&sz=w100" alt="Canada" class="w-4 h-4 rounded-full object-cover shrink-0" />
+            <span data-i18n="countryCA">Canada</span>
+          </span>
+          <span class="text-[#262A34]">•</span>
+          <span class="inline-flex items-center gap-1.5">
+            <img src="https://drive.google.com/thumbnail?id=1E_TFyV6dYXvjHje5T8UoRYfabjoObbkn&sz=w100" alt="Brazil" class="w-4 h-4 rounded-full object-cover shrink-0" />
+            <span data-i18n="countryBR">Brazil</span>
+          </span>
         </div>
 
-        <div class="flex flex-wrap items-center justify-center gap-3.5">
-          <a href="https://wa.me/5547996993280" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#C5A065] hover:bg-[#D6B784] text-[#0F1115] text-sm font-semibold transition">
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="https://wa.me/5547996993280" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#C5A065] hover:bg-[#D6B784] text-[#0F1115] text-sm font-semibold transition">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.12.1-1.81-.11-.42-.13-.95-.31-1.64-.61-2.89-1.25-4.78-4.16-4.92-4.35-.14-.19-1.17-1.56-1.17-2.97 0-1.42.74-2.11 1-2.4.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.81 1.99.88 2.13.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.68-.17 1.36z"/>
             </svg>
             <span data-i18n="ctaProposalBtn">Discuss Your Project</span>
           </a>
 
-          <a href="https://www.linkedin.com/in/gabriel-fernandes-b09337312/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#171A21] hover:bg-[#262A34] border border-[#262A34] hover:border-[#C5A065]/50 text-white text-sm font-semibold transition">
+          <!-- LinkedIn (Fixed Inline SVG) -->
+          <a href="https://www.linkedin.com/in/gabriel-fernandes-b09337312/" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#171A21] hover:bg-[#262A34] border border-[#262A34] hover:border-[#C5A065]/50 text-white text-sm font-semibold transition">
             <svg class="w-4 h-4 fill-current text-[#C5A065]" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
             </svg>
             <span>LinkedIn</span>
           </a>
 
-          <a href="https://www.behance.net/gabe3dstudio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#171A21] hover:bg-[#262A34] border border-[#262A34] hover:border-[#C5A065]/50 text-white text-sm font-semibold transition">
+          <!-- Behance -->
+          <a href="https://www.behance.net/gabe3dstudio" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#171A21] hover:bg-[#262A34] border border-[#262A34] hover:border-[#C5A065]/50 text-white text-sm font-semibold transition">
             <i data-lucide="globe" class="w-4 h-4 text-[#C5A065]"></i>
             <span>Behance</span>
           </a>
 
+          <!-- Email -->
           <a href="mailto:arquitetogabrielfer@gmail.com" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#171A21] hover:bg-[#262A34] border border-[#262A34] hover:border-[#C5A065]/50 text-white text-sm font-semibold transition">
             <i data-lucide="mail" class="w-4 h-4 text-[#C5A065]"></i>
             <span>Email</span>
           </a>
 
+          <!-- Copy Email Button -->
           <button type="button" onclick="copyEmail(this)" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#171A21] hover:bg-[#262A34] border border-[#262A34] hover:border-[#C5A065]/50 text-white text-sm font-semibold transition">
             <i data-lucide="copy" class="w-4 h-4 text-[#C5A065]"></i>
             <span data-i18n="copyEmailBtn">Copy Email</span>
@@ -964,6 +677,7 @@
         </div>
       </div>
     </section>
+
   </main>
 
   <!-- FOOTER -->
@@ -972,31 +686,29 @@
       <img
         src="https://drive.google.com/thumbnail?id=13kC0AjV3XMVp0pDLCDBK8YKD0C4iXsC8&sz=w1000"
         alt="Gabe Studio 3D"
-        loading="lazy"
         class="h-12 sm:h-14 w-auto object-contain"
       />
       <p data-i18n="footerCopy" class="text-xs text-[#9CA3AF] text-center sm:text-right">
-        © 2026 Gabe Studio 3D | Immersive Architectural Visualization Worldwide.
+        © 2026 Gabe Studio 3D | Remote Architectural Visualization Worldwide.
       </p>
     </div>
   </footer>
 
   <!-- PANOEE 360° MODAL -->
-  <div id="panoeeModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="panoeeModalTitle">
-    <div class="relative w-full max-w-6xl h-[82vh] bg-[#171A21] border border-[#262A34] rounded-2xl overflow-hidden flex flex-col shadow-2xl">
+  <div id="panoeeModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative w-full max-w-6xl h-[80vh] bg-[#171A21] border border-[#262A34] rounded-2xl overflow-hidden flex flex-col shadow-2xl">
       <div class="h-14 px-5 border-b border-[#262A34] flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2.5">
           <i data-lucide="compass" class="w-4 h-4 text-[#C5A065]"></i>
-          <span id="panoeeModalTitle" class="text-sm font-semibold text-white">Gabe Studio 3D | Panoee 360° Tour</span>
+          <span class="text-sm font-semibold text-white">Gabe Studio 3D | Panoee 360° Tour</span>
         </div>
-        <button type="button" onclick="closePanoeeModal()" class="p-2 rounded-lg text-[#9CA3AF] hover:text-white hover:bg-[#262A34] transition" aria-label="Close 360° tour">
+        <button type="button" onclick="closePanoeeModal()" class="p-2 rounded-lg text-[#9CA3AF] hover:text-white hover:bg-[#262A34] transition" aria-label="Close">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <iframe
         id="panoeeIframe"
         src=""
-        title="Panoee 360 Virtual Tour"
         class="w-full flex-1 border-0"
         allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen"
         allowfullscreen
@@ -1005,7 +717,8 @@
   </div>
 
   <!-- PROJECT GALLERY LIGHTBOX MODAL -->
-  <div id="galleryModal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+  <div id="galleryModal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-6">
+    <!-- Top Bar -->
     <div class="flex items-center justify-between gap-4 shrink-0 max-w-6xl w-full mx-auto">
       <div>
         <h3 id="galleryTitle" class="text-base sm:text-lg font-semibold text-white">Project Gallery</h3>
@@ -1016,253 +729,222 @@
       </button>
     </div>
 
+    <!-- Main Image Display -->
     <div class="relative flex-1 flex items-center justify-center max-w-6xl w-full mx-auto my-4 min-h-0">
       <button type="button" onclick="changeGalleryImage(-1)" class="absolute left-2 sm:left-4 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#0F1115]/80 border border-white/15 hover:border-[#C5A065] text-white flex items-center justify-center transition" aria-label="Previous image">
         <i data-lucide="chevron-left" class="w-5 h-5"></i>
       </button>
-      <img id="galleryMainImg" src="" alt="Project render" class="max-h-full max-w-full object-contain rounded-xl shadow-2xl border border-[#262A34]" />
+      <img
+        id="galleryMainImg"
+        src=""
+        alt="Project render"
+        class="max-h-full max-w-full object-contain rounded-xl shadow-2xl border border-[#262A34]"
+      />
       <button type="button" onclick="changeGalleryImage(1)" class="absolute right-2 sm:right-4 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#0F1115]/80 border border-white/15 hover:border-[#C5A065] text-white flex items-center justify-center transition" aria-label="Next image">
         <i data-lucide="chevron-right" class="w-5 h-5"></i>
       </button>
     </div>
 
+    <!-- Thumbnails Strip -->
     <div id="galleryThumbs" class="flex items-center justify-center gap-2 overflow-x-auto pb-1 shrink-0 max-w-6xl w-full mx-auto"></div>
   </div>
 
   <script>
+    // Initialize Lucide icons
     lucide.createIcons();
 
-    // Mobile Menu
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobileMenu');
-      const btn = document.getElementById('mobileMenuBtn');
-      const icon = document.getElementById('mobileMenuIcon');
-      const isHidden = menu.classList.toggle('hidden');
-      btn.setAttribute('aria-expanded', String(!isHidden));
-      icon.setAttribute('data-lucide', isHidden ? 'menu' : 'x');
-      lucide.createIcons();
-    }
-    function closeMobileMenu() {
-      const menu = document.getElementById('mobileMenu');
-      const btn = document.getElementById('mobileMenuBtn');
-      const icon = document.getElementById('mobileMenuIcon');
-      menu.classList.add('hidden');
-      btn.setAttribute('aria-expanded', 'false');
-      icon.setAttribute('data-lucide', 'menu');
-      lucide.createIcons();
-    }
-
-    // i18n Translations (EN / PT)
+    // ---------------------------------------------------------
+    // 1. i18n (EN | PT)
+    // ---------------------------------------------------------
     const translations = {
       en: {
-        navTours: '360° Tours',
-        navWork: 'Experiences',
-        navVr: 'VR',
-        navServices: 'Services',
-        navProcess: 'Workflow',
+        navProcess: 'Process',
         navCompare: 'Before / After',
+        navWork: 'Selected Work',
         navAbout: 'About',
         navContact: 'Contact',
         navTourBtn: '360° Tour',
-        heroBadge: 'Immersive Architectural Visualization',
-        heroTitle: "Experience Architecture Before It's Built.",
-        heroSubtitle: 'Immersive 360° tours and VR architectural visualization for architecture studios and developers worldwide.',
-        heroCtaExplore: 'Explore Interactive Experience',
-        heroCtaContact: 'Discuss Your Project',
+        deliveredIn: 'Delivered In',
+        heroBadge: 'Remote Archviz • Worldwide Studios',
+        heroTitle: 'Bringing architectural visions to life in photorealistic 3D.',
+        heroSubtitle: 'I help architecture studios and developers transform CAD drawings and 3D models into cinematic renders and interactive 360° virtual tours.',
+        heroCtaWork: 'View Selected Work',
+        heroCtaDemo: 'Interactive 360° Demo',
         heroCardBadge: 'Interactive 360° Tour',
+        heroCardHeading: 'Explore an Interactive Project',
         heroCardBtn: 'Start 360° Walkthrough',
         heroCardTitle: 'Live Panoee 360° Walkthrough',
-        heroCardSub: 'Desktop, tablet, mobile & VR headset compatible',
-        heroCard2Badge: 'Interactive 360° Tour 02',
-        toursEyebrow: 'Main Product',
-        toursTitle: 'Interactive 360° Virtual Tours',
-        toursSub: 'Navigable architectural experiences built for instant presentation via browser link — on desktop, tablet, and smartphone, with zero downloads.',
-        featPano: '360° Panorama',
-        featHotspots: 'Hotspots & Transitions',
-        featShare: 'Shareable Link',
-        tourLaunchBtn: 'Launch 360° Tour',
-        tourOpenLink: 'Open Experience',
-        tourCompat: 'Browser • Mobile • Tablet • VR Ready',
-        tour1Title: 'Interactive 360° Virtual Tour 01',
-        tour1Desc: 'Full-screen navigable architectural walkthrough with smooth room transitions, hotspots, and panoramic lighting fidelity.',
-        tour2Title: 'Interactive 360° Virtual Tour 02',
-        tour2Desc: 'Immersive interior panoramic experience allowing clients to explore every angle and finish directly in their browser.',
-        tour3Title: 'Interactive 360° Virtual Tour 03',
-        tour3Desc: 'Full-screen navigable residential walkthrough with realistic lighting, hotspots, and seamless panoramic exploration.',
-        workEyebrow: 'Portfolio',
-        workTitle: 'Selected Experiences',
-        workSub: 'Architectural visualization studies, exterior concepts, and interactive 360° walkthroughs crafted for clarity and realism.',
-        projMod1Sub: 'Contemporary exterior & lighting',
-        projMod2Sub: 'Architectural volume & dusk mood',
-        projCH1Sub: 'Warm wood & natural landscape',
-        projCH2Sub: 'Pool deck, timber & daylight study',
-        projRodSub: 'Commercial & urban infrastructure',
-        projCuidaSub: 'Institutional architecture & facade',
-        projSumSub: 'Multi-unit residential visualization',
-        vrEyebrow: 'Second Product',
-        vrTitle: '360° VR Visualization',
-        vrSub: 'A complementary panoramic experience designed for VR headsets. Clients observe photorealistic architectural spaces from an immersive 360° perspective simply by moving their head.',
-        vrPt1: 'True-scale 360° panoramic observation inside VR headsets.',
-        vrPt2: 'Zero object manipulation or complex game-engine setup required.',
-        vrPt3: 'Ideal for studio presentations and client design approvals.',
-        vrCta: 'Preview 360° Panoramic View',
-        vrBadge: 'Panoramic VR Ready',
-        vrCaption: 'Head-tracking 360° architectural observation',
-        srvEyebrow: 'Additional Services',
-        srvTitle: 'Supporting services behind every experience.',
-        srvSub: 'Resources that enable the creation of your immersive 360° tours and presentations.',
-        addSrv1Title: 'Photorealistic Rendering',
-        addSrv1Desc: 'High-resolution exterior and interior still images for presentations and marketing.',
-        addSrv2Title: '3D Modeling',
-        addSrv2Desc: 'Clean architectural geometry built in SketchUp with accurate proportions and details.',
-        addSrv3Title: 'CAD to 3D Conversion',
-        addSrv3Desc: 'Transforming 2D floor plans and technical drawings into structured 3D environments.',
-        addSrv4Title: 'Rendering from Existing Models',
-        addSrv4Desc: 'Lighting, PBR materials, vegetation, and final pass from your existing 3D files.',
-        whoEyebrow: 'Who We Work With',
+        heroCardSub: 'Click to explore in full screen • VR & Meta Quest ready',
+        srvEyebrow: 'Services & Value',
+        srvTitle: 'What I deliver and why studios partner with me.',
+        srvSub: 'Whether you only have 2D CAD plans or a finished 3D model, I plug straight into your workflow to speed up client approvals.',
+        srv1Title: 'CAD to 3D & Full 360°',
+        srv1Desc: 'Complete pipeline from your 2D floor plans: clean SketchUp modeling, photorealistic D5 renders, and interactive 360° walkthroughs.',
+        srv1Tag: 'End-to-end delivery',
+        srv2Title: 'Rendering from Your Model',
+        srv2Desc: 'Already have a SketchUp or Revit model? Send it over and I handle lighting, PBR materials, vegetation, and cinematic post-production.',
+        srv2Tag: 'Fast turnaround',
+        srv3Title: '360° Tours & Meta Quest VR',
+        srv3Desc: 'Browser-based virtual walkthroughs ready for desktop, mobile, and VR headsets like Meta Quest, with zero downloads and instant sharing.',
+        srv3Tag: 'White-label ready',
+        why1Title: 'Faster Approvals',
+        why1Desc: 'Clients understand spatial flow immediately, cutting down endless revision rounds.',
+        why2Title: 'Reliable Deadlines',
+        why2Desc: 'Clear milestones and smooth remote communication across time zones.',
+        why3Title: 'Custom Branded',
+        why3Desc: 'Present under your own studio brand with clean, client-ready links.',
+        why4Title: 'Worldwide Remote',
+        why4Desc: 'Supporting boutique architecture studios and builders across the globe.',
+        whoEyebrow: 'Who I Work With',
         whoTitle: 'Built for teams that sell spaces before they are built.',
         who1Title: 'Architecture Studios',
-        who1Desc: 'Immersive 360° walkthroughs and stills to present concepts and speed up client sign-offs.',
+        who1Desc: 'Photorealistic stills and 360° walkthroughs to present concepts and speed up client sign-offs.',
         who2Title: 'Real Estate Developers',
-        who2Desc: 'Interactive tours and visuals designed to boost pre-sales and investor confidence.',
+        who2Desc: 'High-impact marketing visuals and interactive tours designed to boost pre-sales and investor confidence.',
         who3Title: 'Interior Designers',
         who3Desc: 'Accurate lighting, joinery, and material studies that let homeowners experience every detail.',
         who4Title: 'Construction Companies',
         who4Desc: 'Clear 3D visualizations that align teams, validate finishes, and reduce costly site revisions.',
         storyEyebrow: 'Workflow',
-        storyTitle: 'From architectural files to immersive presentation.',
-        wf1Title: 'Project Submission',
-        wf1Desc: 'Receiving CAD plans, 3D models, or architectural project files.',
-        wf2Title: '3D Preparation',
-        wf2Desc: 'Preparing geometry, materials, lighting, and surrounding environment.',
-        wf3Title: 'Photorealistic Visualization',
-        wf3Desc: 'Producing architectural still images and high-resolution 360° panoramas.',
-        wf4Title: 'Immersive Experience Development',
-        wf4Desc: 'Organizing panoramas, room navigation, hotspots, and the 360° tour.',
-        wf5Title: 'Final Delivery',
-        wf5Desc: 'Delivering shareable links and assets ready for client presentations.',
+        storyTitle: 'From raw CAD to interactive 360° experience.',
+        storySub: 'Scroll through each stage to see how every project evolves from geometry to final photorealistic presentation.',
+        step1Title: 'SketchUp 3D Modeling',
+        step1Desc: 'Clean architectural geometry built straight from your CAD plans, respecting proportions, joinery, and structural details.',
+        step2Title: 'Lighting & PBR Materials',
+        step2Desc: 'Natural daylight calibration, physically based textures, foliage scattering, and atmospheric mood tailored to the site.',
+        step3Title: 'Final D5 Render Pass',
+        step3Desc: 'High-resolution photorealistic stills ready for client approvals, investor decks, and marketing campaigns.',
+        step4Title: 'Interactive 360° Tour & VR',
+        step4Desc: 'Browser-based walkthroughs compatible with desktop, mobile, and VR headsets like Meta Quest, with zero downloads.',
         compareEyebrow: 'Interactive Comparison',
         compareTitle: 'SketchUp Model vs. D5 Render',
         compareSub: 'Drag the divider to compare the raw SketchUp modeling with the final D5 Render pass.',
         labelBefore: 'SketchUp Model',
         labelAfter: 'D5 Render',
+        workEyebrow: 'Portfolio',
+        workTitle: 'Selected Projects',
+        workSub: 'Residential and commercial visualizations delivered remotely for architecture studios and builders.',
+        projM1Desc: 'Contemporary architectural visualization featuring clean volumes, balanced natural light, and photorealistic materials.',
+        projM2Desc: 'Minimalist residential exterior render series designed for high-impact client presentations and approvals.',
+        proj1Desc: 'Full SketchUp modeling and D5 Render exterior visualization focusing on natural timber and daylight.',
+        proj2Desc: 'Atmospheric architectural lighting study crafted for client approval and real estate presentation.',
+        proj3Desc: 'Multi-scene virtual walkthrough built for instant sharing on mobile, desktop, and VR headsets like Meta Quest.',
+        projScltaDesc: 'Interactive 360° virtual walkthrough ready for desktop, mobile, and VR headsets like Meta Quest.',
+        projSarasotaDesc: 'Interactive 360° virtual walkthrough ready for desktop, mobile, and VR headsets like Meta Quest.',
+        proj4Desc: 'Public transit terminal visualization highlighting circulation flow, canopy structure, and urban context.',
+        proj5Desc: 'Healthcare and institutional visualization focused on welcoming daylight, clean materiality, and spatial clarity.',
+        proj6Desc: 'Contemporary residential architectural visualization crafted for real estate marketing and investor decks.',
         aboutEyebrow: 'About',
-        aboutTitle: "Hi, I'm Gabriel Fernandes.",
-        aboutText: "I'm an architect and immersive visualization specialist helping architecture studios, developers, and interior designers present spaces before they are built. Working remotely from Brazil with studios worldwide, I specialize in interactive 360° virtual tours, panoramic VR visualization, and photorealistic architectural presentation.",
-        contactEyebrow: 'Start a Project',
-        contactTitle: 'Discuss Your Project',
-        contactSub: 'Send your floor plans or 3D model and receive a tailored proposal for your next 360° tour or visualization.',
+        aboutBio: 'Architectural Visualization Specialist with 4 years of experience helping architecture studios and developers turn concepts into clear, photorealistic visuals and interactive 360° tours that accelerate client approvals.',
+        skillsTitle: 'Core Skills',
+        contactEyebrow: 'Discuss Your Project',
+        contactTitle: "Let's visualize your next project.",
+        contactSub: 'Send your floor plans or 3D model and receive a tailored proposal.',
+        servingLabel: 'Serving clients in',
+        countryUSA: 'USA',
+        countryCA: 'Canada',
+        countryBR: 'Brazil',
         ctaProposalBtn: 'Discuss Your Project',
         copyEmailBtn: 'Copy Email',
         copyEmailDone: 'Email copied!',
-        footerCopy: '© 2026 Gabe Studio 3D | Immersive Architectural Visualization Worldwide.'
+        footerCopy: '© 2026 Gabe Studio 3D | Remote Architectural Visualization Worldwide.'
       },
       pt: {
-        navTours: 'Tours 360°',
-        navWork: 'Experiências',
-        navVr: 'VR',
-        navServices: 'Serviços',
         navProcess: 'Processo',
         navCompare: 'Antes / Depois',
+        navWork: 'Projetos',
         navAbout: 'Sobre',
         navContact: 'Contato',
         navTourBtn: 'Tour 360°',
-        heroBadge: 'Visualização Arquitetônica Imersiva',
-        heroTitle: 'Experimente a Arquitetura Antes de Ser Construída.',
-        heroSubtitle: 'Tours 360° imersivos e visualização arquitetônica em VR para escritórios de arquitetura e incorporadoras no mundo todo.',
-        heroCtaExplore: 'Explorar Experiência Interativa',
-        heroCtaContact: 'Discuta Seu Projeto',
+        deliveredIn: 'Entregue Em',
+        heroBadge: 'Archviz Remoto • Estúdios no Mundo Todo',
+        heroTitle: 'Dando vida a visões arquitetônicas em 3D fotorrealista.',
+        heroSubtitle: 'Ajudo escritórios de arquitetura e construtoras a transformar plantas em CAD e modelos 3D em renders cinematográficos e tours virtuais 360°.',
+        heroCtaWork: 'Ver Projetos',
+        heroCtaDemo: 'Demo Interativa 360°',
         heroCardBadge: 'Tour 360° Interativo',
+        heroCardHeading: 'Explore um Projeto Interativo',
         heroCardBtn: 'Iniciar Tour 360°',
-        heroCardTitle: 'Tour 360° no Panoee ao Vivo',
-        heroCardSub: 'Compatível com desktop, tablet, celular e VR',
-        heroCard2Badge: 'Tour 360° Interativo 02',
-        toursEyebrow: 'Produto Principal',
-        toursTitle: 'Tours Virtuais 360° Interativos',
-        toursSub: 'Experiências arquitetônicas navegáveis feitas para apresentação instantânea por link no navegador — computador, tablet e smartphone, sem downloads.',
-        featPano: 'Panorama 360°',
-        featHotspots: 'Hotspots e Transições',
-        featShare: 'Link Compartilhável',
-        tourLaunchBtn: 'Abrir Tour 360°',
-        tourOpenLink: 'Abrir Experiência',
-        tourCompat: 'Navegador • Celular • Tablet • VR',
-        tour1Title: 'Tour Virtual 360° Interativo 01',
-        tour1Desc: 'Passeio arquitetônico navegável em tela cheia com transições suaves entre ambientes, hotspots e iluminação fotorrealista.',
-        tour2Title: 'Tour Virtual 360° Interativo 02',
-        tour2Desc: 'Experiência panorâmica de interiores que permite ao cliente explorar cada ângulo e acabamento direto no navegador.',
-        tour3Title: 'Tour Virtual 360° Interativo 03',
-        tour3Desc: 'Passeio residencial navegável em tela cheia com iluminação realista, hotspots e exploração panorâmica fluida.',
-        workEyebrow: 'Portfólio',
-        workTitle: 'Experiências Selecionadas',
-        workSub: 'Estudos de visualização arquitetônica, fachadas e tours 360° interativos criados com foco em clareza e realismo.',
-        projMod1Sub: 'Fachada contemporânea e iluminação',
-        projMod2Sub: 'Volumetria arquitetônica e entardecer',
-        projCH1Sub: 'Madeira natural e paisagismo',
-        projCH2Sub: 'Deck com piscina e estudo de luz',
-        projRodSub: 'Arquitetura comercial e urbana',
-        projCuidaSub: 'Arquitetura institucional e fachada',
-        projSumSub: 'Visualização residencial multifamiliar',
-        vrEyebrow: 'Segundo Produto',
-        vrTitle: 'Visualização VR 360°',
-        vrSub: 'Uma experiência panorâmica complementar pensada para headsets de realidade virtual. O cliente observa o ambiente arquitetônico em 360° apenas movimentando a cabeça.',
-        vrPt1: 'Observação panorâmica 360° em escala real em óculos VR.',
-        vrPt2: 'Sem manipulação de objetos ou configurações complexas.',
-        vrPt3: 'Ideal para apresentações em escritório e aprovação de projetos.',
-        vrCta: 'Visualizar Panorama 360°',
-        vrBadge: 'VR Panorâmico',
-        vrCaption: 'Observação arquitetônica 360° com movimento da cabeça',
-        srvEyebrow: 'Serviços Complementares',
-        srvTitle: 'Serviços de suporte por trás de cada experiência.',
-        srvSub: 'Recursos que viabilizam a criação dos seus tours 360° e apresentações imersivas.',
-        addSrv1Title: 'Renderização Fotorrealista',
-        addSrv1Desc: 'Imagens estáticas de alta resolução internas e externas para apresentação e marketing.',
-        addSrv2Title: 'Modelagem 3D',
-        addSrv2Desc: 'Geometria arquitetônica limpa no SketchUp respeitando proporções e detalhes.',
-        addSrv3Title: 'Conversão CAD para 3D',
-        addSrv3Desc: 'Transformação de plantas 2D e desenhos técnicos em ambientes 3D estruturados.',
-        addSrv4Title: 'Render de Modelos Existentes',
-        addSrv4Desc: 'Iluminação, materiais PBR, vegetação e finalização a partir do seu arquivo 3D.',
-        whoEyebrow: 'Para Quem Trabalhamos',
-        whoTitle: 'Feito para equipes que vendem espaços antes da obra.',
+        heroCardTitle: 'Tour Virtual 360° Panoee',
+        heroCardSub: 'Clique para explorar em tela cheia • Compatível com VR / Meta Quest',
+        srvEyebrow: 'Serviços & Diferenciais',
+        srvTitle: 'O que eu ofereço e por que contratar meu serviço.',
+        srvSub: 'Seja partindo apenas da planta em CAD ou de um modelo 3D já pronto, entro direto no seu fluxo para acelerar a aprovação dos clientes.',
+        srv1Title: 'Da Planta ao 3D & 360°',
+        srv1Desc: 'Processo completo direto da planta 2D: modelagem limpa no SketchUp, renders fotorrealistas no D5 e tour virtual 360° interativo.',
+        srv1Tag: 'Entrega ponta a ponta',
+        srv2Title: 'Render com Modelo Pronto',
+        srv2Desc: 'Já tem o arquivo no SketchUp ou Revit? É só enviar que eu cuido da iluminação, materiais PBR, vegetação e pós-produção.',
+        srv2Tag: 'Agilidade na entrega',
+        srv3Title: 'Tours 360° & Meta Quest VR',
+        srv3Desc: 'Passeios virtuais no navegador compatíveis com celular, computador e headsets VR como o Meta Quest, sem baixar nada e com compartilhamento instantâneo.',
+        srv3Tag: 'Pronto para sua marca',
+        why1Title: 'Aprovação Mais Rápida',
+        why1Desc: 'O cliente entende o espaço de verdade na hora, reduzindo rodadas intermináveis de revisão.',
+        why2Title: 'Prazos Confiáveis',
+        why2Desc: 'Etapas claras e comunicação remota ágil para não atrasar suas reuniões.',
+        why3Title: 'Marca Própria',
+        why3Desc: 'Apresente com a identidade do seu escritório em links limpos e profissionais.',
+        why4Title: 'Atendimento Remoto',
+        why4Desc: 'Suporte contínuo para escritórios de arquitetura e construtoras no Brasil e exterior.',
+        whoEyebrow: 'Para Quem Trabalho',
+        whoTitle: 'Feito para quem apresenta e vende espaços antes de construir.',
         who1Title: 'Escritórios de Arquitetura',
-        who1Desc: 'Tours 360° e imagens para apresentar conceitos e acelerar aprovações.',
-        who2Title: 'Incorporadoras e Imobiliárias',
-        who2Desc: 'Experiências interativas para impulsionar pré-vendas e confiança de investidores.',
+        who1Desc: 'Imagens fotorrealistas e tours 360° para apresentar conceitos e acelerar aprovações.',
+        who2Title: 'Construtoras e Incorporadoras',
+        who2Desc: 'Visualizações de alto impacto e passeios interativos para valorizar lançamentos e pré-vendas.',
         who3Title: 'Designers de Interiores',
-        who3Desc: 'Estudos precisos de luz, marcenaria e materiais para encantar o cliente final.',
-        who4Title: 'Construtoras',
-        who4Desc: 'Visualizações claras para alinhar equipes, validar acabamentos e reduzir retrabalho.',
-        storyEyebrow: 'Workflow',
-        storyTitle: 'Dos arquivos arquitetônicos à apresentação imersiva.',
-        wf1Title: 'Recebimento do Projeto',
-        wf1Desc: 'Recebimento de plantas CAD, modelos 3D ou arquivos arquitetônicos.',
-        wf2Title: 'Preparação 3D',
-        wf2Desc: 'Preparação da geometria, materiais, iluminação e ambientação.',
-        wf3Title: 'Visualização Fotorrealista',
-        wf3Desc: 'Produção das imagens e panoramas 360° de alta resolução.',
-        wf4Title: 'Desenvolvimento da Experiência',
-        wf4Desc: 'Organização dos panoramas, navegação, hotspots e tour 360°.',
-        wf5Title: 'Entrega Final',
-        wf5Desc: 'Entrega dos links e materiais prontos para apresentação aos clientes.',
-        compareEyebrow: 'Comparativo Interativo',
+        who3Desc: 'Estudos precisos de iluminação, marcenaria e materiais para o cliente viver cada detalhe.',
+        who4Title: 'Empresas de Engenharia e Obras',
+        who4Desc: 'Visualizações 3D claras que alinham equipes, validam acabamentos e evitam retrabalho.',
+        storyEyebrow: 'Fluxo de Trabalho',
+        storyTitle: 'Do CAD bruto à experiência interativa 360°.',
+        storySub: 'Role por cada etapa para acompanhar a evolução de um projeto da geometria até a apresentação final fotorrealista.',
+        step1Title: 'Modelagem 3D no SketchUp',
+        step1Desc: 'Geometria arquitetônica limpa modelada direto do seu projeto em CAD, respeitando proporções e detalhes construtivos.',
+        step2Title: 'Iluminação & Materiais PBR',
+        step2Desc: 'Calibração de luz natural, texturas fisicamente corretas, vegetação e atmosfera sob medida para o terreno.',
+        step3Title: 'Render Final no D5 Render',
+        step3Desc: 'Imagens fotorrealistas em alta resolução prontas para aprovação de clientes, investidores e marketing.',
+        step4Title: 'Tour Virtual 360° & VR',
+        step4Desc: 'Passeios virtuais direto no navegador compatíveis com celular, computador e headsets VR como o Meta Quest, sem baixar nada.',
+        compareEyebrow: 'Comparação Interativa',
         compareTitle: 'Modelo SketchUp vs. D5 Render',
-        compareSub: 'Arraste a barra para comparar a modelagem crua do SketchUp com o resultado final no D5 Render.',
+        compareSub: 'Arraste a linha divisória para comparar a modelagem crua no SketchUp com o render final no D5 Render.',
         labelBefore: 'Modelo SketchUp',
         labelAfter: 'D5 Render',
+        workEyebrow: 'Portfólio',
+        workTitle: 'Projetos Selecionados',
+        workSub: 'Visualizações residenciais e comerciais entregues remotamente para escritórios de arquitetura e construtoras.',
+        projM1Desc: 'Visualização arquitetônica contemporânea com volumes limpos, luz natural equilibrada e materiais fotorrealistas.',
+        projM2Desc: 'Série de renders residenciais minimalistas pensada para apresentações de alto impacto e aprovação de clientes.',
+        proj1Desc: 'Modelagem completa no SketchUp e renderização externa no D5 Render com foco em madeira natural e luz do dia.',
+        proj2Desc: 'Estudo atmosférico de iluminação arquitetônica pensado para aprovação de clientes e apresentação imobiliária.',
+        proj3Desc: 'Tour virtual com múltiplas cenas feito para compartilhamento instantâneo no celular, navegador e headsets VR como o Meta Quest.',
+        projScltaDesc: 'Tour virtual 360° interativo compatível com computador, celular e headsets VR como o Meta Quest.',
+        projSarasotaDesc: 'Tour virtual 360° interativo compatível com computador, celular e headsets VR como o Meta Quest.',
+        proj4Desc: 'Visualização de terminal de transporte destacando fluxo de circulação, cobertura e inserção urbana.',
+        proj5Desc: 'Visualização institucional e de saúde com foco em iluminação natural acolhedora, materiais limpos e clareza espacial.',
+        proj6Desc: 'Visualização arquitetônica residencial contemporânea produzida para marketing imobiliário e apresentações.',
         aboutEyebrow: 'Sobre',
-        aboutTitle: 'Olá, eu sou Gabriel Fernandes.',
-        aboutText: 'Sou arquiteto e especialista em visualização imersiva, ajudando escritórios de arquitetura, incorporadoras e designers de interiores a apresentar espaços antes de serem construídos. Atuando remotamente para estúdios no Brasil e no exterior, tenho foco em tours virtuais 360° interativos, visualização VR panorâmica e apresentação arquitetônica fotorrealista.',
-        contactEyebrow: 'Comece um Projeto',
-        contactTitle: 'Discuta Seu Projeto',
-        contactSub: 'Envie suas plantas ou modelo 3D e receba uma proposta sob medida para seu próximo tour 360° ou visualização.',
+        aboutBio: 'Especialista em Visualização Arquitetônica com 4 anos de experiência ajudando escritórios e construtoras a transformar conceitos em imagens fotorrealistas e tours 360° que aceleram a aprovação dos clientes.',
+        skillsTitle: 'Principais Habilidades',
+        contactEyebrow: 'Discuta Seu Projeto',
+        contactTitle: 'Vamos dar vida ao seu próximo projeto.',
+        contactSub: 'Envie suas plantas ou modelo 3D e receba uma proposta sob medida.',
+        servingLabel: 'Atendendo clientes em',
+        countryUSA: 'EUA',
+        countryCA: 'Canadá',
+        countryBR: 'Brasil',
         ctaProposalBtn: 'Discuta Seu Projeto',
         copyEmailBtn: 'Copiar E-mail',
         copyEmailDone: 'E-mail copiado!',
-        footerCopy: '© 2026 Gabe Studio 3D | Visualização Arquitetônica Imersiva.'
+        footerCopy: '© 2026 Gabe Studio 3D | Visualização Arquitetônica Remota.'
       }
     };
 
     let currentLang = 'en';
+
     function setLanguage(lang) {
       currentLang = lang;
       const dict = translations[lang] || translations.en;
@@ -1270,128 +952,139 @@
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = dict[key];
       });
-      document.getElementById('btnLangEn').className = lang === 'en'
-        ? 'px-2.5 py-1 rounded-full bg-[#C5A065] text-[#0F1115] transition'
-        : 'px-2.5 py-1 rounded-full text-[#9CA3AF] hover:text-white transition';
-      document.getElementById('btnLangPt').className = lang === 'pt'
-        ? 'px-2.5 py-1 rounded-full bg-[#C5A065] text-[#0F1115] transition'
-        : 'px-2.5 py-1 rounded-full text-[#9CA3AF] hover:text-white transition';
+      const btnEn = document.getElementById('btnLangEn');
+      const btnPt = document.getElementById('btnLangPt');
+      if (lang === 'en') {
+        btnEn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#C5A065] text-[#0F1115] transition';
+        btnPt.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[#9CA3AF] hover:text-white transition';
+      } else {
+        btnPt.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#C5A065] text-[#0F1115] transition';
+        btnEn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[#9CA3AF] hover:text-white transition';
+      }
     }
 
-    // Scroll Progress & Reveal
+    // ---------------------------------------------------------
+    // 2. Scroll Progress & Reveal
+    // ---------------------------------------------------------
     window.addEventListener('scroll', () => {
-      const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
       document.getElementById('scrollProgress').style.width = `${pct}%`;
-    }, { passive: true });
+    });
 
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) entry.target.classList.add('visible');
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-    // Workflow 5 Steps
+    // ---------------------------------------------------------
+    // 3. Scrollytelling Stage Switcher
+    // ---------------------------------------------------------
     const storyStages = [
-      { img: 'https://drive.google.com/thumbnail?id=1azbXFt14_B6DbwFRXVgbZNAFGYiHiDBA&sz=w1600', badge: 'Step 01', label: 'Project Submission', showBtn: false },
-      { img: 'https://drive.google.com/thumbnail?id=1_8nbJp3FowyoysbEOSmVpvriU8Q3MH2R&sz=w1600', badge: 'Step 02', label: '3D Preparation', showBtn: false },
-      { img: 'https://drive.google.com/thumbnail?id=1lZuFLHCt2Ia_kC0kemjhoy6nDs2Fevmq&sz=w1600', badge: 'Step 03', label: 'Photorealistic Visualization', showBtn: false },
-      { img: 'https://drive.google.com/thumbnail?id=10J5sd9nb6UKgXGlc91APjwqM81rvq-hj&sz=w1600', badge: 'Step 04', label: 'Immersive Experience Development', showBtn: true },
-      { img: 'https://drive.google.com/thumbnail?id=1H50YdvwpC1X8cxk7DZztgSQPmluhdCCs&sz=w1600', badge: 'Step 05', label: 'Final Delivery', showBtn: true }
+      {
+        badge: 'Stage 01',
+        label: 'SketchUp 3D Modeling',
+        img: 'https://drive.google.com/thumbnail?id=1azbXFt14_B6DbwFRXVgbZNAFGYiHiDBA&sz=w1600',
+        filter: 'none',
+        pos: 'center center',
+        cta: false
+      },
+      {
+        badge: 'Stage 02',
+        label: 'Lighting & PBR Materials',
+        img: 'https://drive.google.com/thumbnail?id=1lZuFLHCt2Ia_kC0kemjhoy6nDs2Fevmq&sz=w1600',
+        filter: 'saturate(0.45) contrast(1.08) brightness(0.9)',
+        pos: 'center 10%',
+        cta: false
+      },
+      {
+        badge: 'Stage 03',
+        label: 'Final D5 Render Pass',
+        img: 'https://drive.google.com/thumbnail?id=1lZuFLHCt2Ia_kC0kemjhoy6nDs2Fevmq&sz=w1600',
+        filter: 'none',
+        pos: 'center 10%',
+        cta: false
+      },
+      {
+        badge: 'Stage 04',
+        label: 'Interactive 360° Tour',
+        img: 'https://drive.google.com/thumbnail?id=10J5sd9nb6UKgXGlc91APjwqM81rvq-hj&sz=w1600',
+        filter: 'none',
+        pos: 'center center',
+        cta: true
+      }
     ];
+
     function activateStoryStep(index) {
       const stage = storyStages[index];
       if (!stage) return;
-      document.querySelectorAll('.story-step').forEach((el, i) => el.classList.toggle('active', i === index));
-      document.getElementById('storyImage').src = stage.img;
+      document.querySelectorAll('.story-step').forEach((el, i) => {
+        el.classList.toggle('active', i === index);
+      });
+      const img = document.getElementById('storyImage');
+      img.src = stage.img;
+      img.style.filter = stage.filter;
+      img.style.objectPosition = stage.pos;
       document.getElementById('storyBadge').textContent = stage.badge;
       document.getElementById('storyStageLabel').textContent = stage.label;
-      document.getElementById('storyActionBtn').classList.toggle('hidden', !stage.showBtn);
+      document.getElementById('storyActionBtn').classList.toggle('hidden', !stage.cta);
     }
 
-    // Before / After Slider Carousel
-    const compareSlides = [
-      {
-        label: 'Country House 02',
-        before: 'https://drive.google.com/thumbnail?id=1azbXFt14_B6DbwFRXVgbZNAFGYiHiDBA&sz=w2000',
-        after: 'https://drive.google.com/thumbnail?id=1lZuFLHCt2Ia_kC0kemjhoy6nDs2Fevmq&sz=w2000',
-        afterPos: 'center 10%',
-        duration: 12000
-      },
-      {
-        label: 'Instituto CUIDA',
-        before: 'https://drive.google.com/thumbnail?id=1wV0D9wXDg1bo6no64NrwefnkKBtlbq8Y&sz=w2000',
-        after: 'https://drive.google.com/thumbnail?id=1er2p9mhTFJB3n07bEUvFo5VDjnHJkZpC&sz=w2000',
-        afterPos: 'center center',
-        duration: 7000
-      }
-    ];
-    let currentCompareSlide = 0;
-    let compareAutoTimer = null;
+    // Auto-update scrollytelling on scroll
+    const storyObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const idx = Number(entry.target.getAttribute('data-step'));
+          activateStoryStep(idx);
+        }
+      });
+    }, { rootMargin: '-35% 0px -35% 0px', threshold: 0.1 });
+    document.querySelectorAll('.story-step').forEach(el => storyObserver.observe(el));
+
+    // ---------------------------------------------------------
+    // 4. Before / After Slider Logic
+    // ---------------------------------------------------------
     const container = document.getElementById('compareContainer');
     const beforeEl = document.getElementById('compareBefore');
     const beforeImg = document.getElementById('compareBeforeImg');
-    const afterImg = document.getElementById('compareAfterImg');
     const handle = document.getElementById('compareHandle');
     let isDragging = false;
 
-    function resetCompareAutoSlide() {
-      if (compareAutoTimer) clearTimeout(compareAutoTimer);
-      const delay = (compareSlides[currentCompareSlide] && compareSlides[currentCompareSlide].duration) || 7000;
-      compareAutoTimer = setTimeout(() => {
-        if (!isDragging) setCompareSlide((currentCompareSlide + 1) % compareSlides.length, true);
-        else resetCompareAutoSlide();
-      }, delay);
-    }
-    function setCompareSlide(index, resetTimer = true) {
-      currentCompareSlide = index;
-      const slide = compareSlides[index];
-      if (!slide) return;
-      beforeImg.src = slide.before;
-      afterImg.src = slide.after;
-      afterImg.style.objectPosition = slide.afterPos;
-      document.getElementById('compareSlideLabel').textContent = slide.label;
-      document.querySelectorAll('.compare-dot').forEach((dot, i) => {
-        dot.className = i === index
-          ? 'compare-dot w-6 h-2 rounded-full bg-[#C5A065] transition-all'
-          : 'compare-dot w-2 h-2 rounded-full bg-[#262A34] hover:bg-[#9CA3AF] transition-all';
-      });
-      syncBeforeImageSize();
-      if (resetTimer) resetCompareAutoSlide();
-    }
-    function changeCompareSlide(dir) {
-      setCompareSlide((currentCompareSlide + dir + compareSlides.length) % compareSlides.length, true);
-    }
     function syncBeforeImageSize() {
       if (!container || !beforeImg) return;
       beforeImg.style.width = `${container.offsetWidth}px`;
       beforeImg.style.height = `${container.offsetHeight}px`;
     }
+
     function updateSlider(clientX) {
       const rect = container.getBoundingClientRect();
-      let x = Math.max(0, Math.min(clientX - rect.left, rect.width));
+      let x = clientX - rect.left;
+      x = Math.max(0, Math.min(x, rect.width));
       const pct = (x / rect.width) * 100;
       beforeEl.style.width = `${pct}%`;
       handle.style.left = `${pct}%`;
     }
+
     window.addEventListener('resize', syncBeforeImageSize);
-    window.addEventListener('load', () => { syncBeforeImageSize(); resetCompareAutoSlide(); });
+    window.addEventListener('load', syncBeforeImageSize);
     syncBeforeImageSize();
-    resetCompareAutoSlide();
+
     container.addEventListener('mousedown', (e) => { isDragging = true; updateSlider(e.clientX); });
-    window.addEventListener('mouseup', () => { isDragging = false; resetCompareAutoSlide(); });
+    window.addEventListener('mouseup', () => { isDragging = false; });
     window.addEventListener('mousemove', (e) => { if (isDragging) updateSlider(e.clientX); });
+
     container.addEventListener('touchstart', (e) => { isDragging = true; updateSlider(e.touches[0].clientX); }, { passive: true });
-    window.addEventListener('touchend', () => { isDragging = false; resetCompareAutoSlide(); });
+    window.addEventListener('touchend', () => { isDragging = false; });
     window.addEventListener('touchmove', (e) => { if (isDragging) updateSlider(e.touches[0].clientX); }, { passive: true });
 
-    // Panoee Modal
+    // ---------------------------------------------------------
+    // 5. Panoee 360° Modal
+    // ---------------------------------------------------------
     const PANOEE_URL = 'https://tour.panoee.net/6b31dd011dfafb522fd3d4e5/imagem360png_8fdc4987';
-    function openPanoeeModal(url = PANOEE_URL, title = 'Gabe Studio 3D | Interactive 360° Tour 01') {
-      document.getElementById('panoeeIframe').src = url;
-      document.getElementById('panoeeModalTitle').textContent = title;
+    function openPanoeeModal(url) {
+      document.getElementById('panoeeIframe').src = url || PANOEE_URL;
       document.getElementById('panoeeModal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
@@ -1401,16 +1094,74 @@
       document.body.style.overflow = '';
     }
 
-    // Project Gallery Lightbox
+    // ---------------------------------------------------------
+    // 6. Project Gallery Lightbox
+    // ---------------------------------------------------------
     const projectGalleries = {
-      modernHouse1: { title: 'Modern House 01', images: ['1rUzVlyqnCyokDS1ziBX6JFYeRpSP4N8e', '1xVK5pblAn-CZcExMBUdJy94XycgyRIlF', '19FrNpnqZP2FmMj71Z72rGpdx4IT6bbsH'] },
-      modernHouse2: { title: 'Modern House 02', images: ['1XXAuycus8ntM3gFL4f9libeFHJYXRAgR', '1d2MVzIfuOH8_aOQneOZ-iWb3TnDHfhuM', '1EkycZxoFlfIA73FEz3oZLCSS09tY6T6v'] },
-      countryHouse1: { title: 'Country House', images: ['1_zdYZ6ojkFnhbJbKqVdzXLzfZq1_4WQd', '1bWKQdTRs9kfL4pDD--VLnuN8ipDkRMg3', '15iVquB1aJq_mbqluSl-qxaLSNt1ksTu0', '1ClqznhMENDTHWYau-iDHWuToeNgS338Z', '1gKXAg910LO5jYCRfD2lHzUHlbuR544Q6'] },
-      countryHouse2: { title: 'Country House 02', images: ['1lZuFLHCt2Ia_kC0kemjhoy6nDs2Fevmq', '1_8nbJp3FowyoysbEOSmVpvriU8Q3MH2R', '1qqLGZBQgnJK5zBTEtylpUgLYvgUtd7XS', '1L6ej6N286zyC8IylDWCRuglIFKQzsvAI', '1SYjXh3ayWI9qh70SNRcQJmVhXHfQ0qv7', '1VVDr83Wf2tGmGzk8R4oxovcWg5xra_Bb', '1Tl1HI5K68yi9TJWkFsm9XIpRPGVAoON6', '1cnc9EWQjqAj3wdXnSRXsvUusr8fqBR6U'] },
-      rodoviariaColon: { title: 'Rodoviária Colon', images: ['1MhuZcCjyQdVFcHIRvwmVZ5C7YGXeDzKu', '138bGWHso9tOLi9izxQYR_TA0s8Enhcsh'] },
-      institutoCuida: { title: 'Instituto CUIDA', images: ['1er2p9mhTFJB3n07bEUvFo5VDjnHJkZpC', '1wV0D9wXDg1bo6no64NrwefnkKBtlbq8Y', '1SKYe0pfUXXuXLYLLZh9ufORvC1kkXn5W', '1Hz_P0d0DnaGN6DBHprD7COwKVt8uUvFn'] },
-      summitResidential: { title: 'Summit Residential', images: ['1ncn_Cu0vfHZb0EDMJXsjm3GWV2ez-Kht', '1b4x_3K64tOtBq_FLs6xbViwAa0NaDzVt'] }
+      modernHouse1: {
+        title: 'Modern House 01',
+        images: [
+          '1rUzVlyqnCyokDS1ziBX6JFYeRpSP4N8e',
+          '1xVK5pblAn-CZcExMBUdJy94XycgyRIlF',
+          '19FrNpnqZP2FmMj71Z72rGpdx4IT6bbsH'
+        ]
+      },
+      modernHouse2: {
+        title: 'Modern House 02',
+        images: [
+          '1XXAuycus8ntM3gFL4f9libeFHJYXRAgR',
+          '1d2MVzIfuOH8_aOQneOZ-iWb3TnDHfhuM',
+          '1EkycZxoFlfIA73FEz3oZLCSS09tY6T6v'
+        ]
+      },
+      countryHouse1: {
+        title: 'Country House',
+        images: [
+          '1_zdYZ6ojkFnhbJbKqVdzXLzfZq1_4WQd',
+          '1bWKQdTRs9kfL4pDD--VLnuN8ipDkRMg3',
+          '15iVquB1aJq_mbqluSl-qxaLSNt1ksTu0',
+          '1ClqznhMENDTHWYau-iDHWuToeNgS338Z',
+          '1gKXAg910LO5jYCRfD2lHzUHlbuR544Q6'
+        ]
+      },
+      countryHouse2: {
+        title: 'Country House 02',
+        images: [
+          '1lZuFLHCt2Ia_kC0kemjhoy6nDs2Fevmq',
+          '1_8nbJp3FowyoysbEOSmVpvriU8Q3MH2R',
+          '1qqLGZBQgnJK5zBTEtylpUgLYvgUtd7XS',
+          '1L6ej6N286zyC8IylDWCRuglIFKQzsvAI',
+          '1SYjXh3ayWI9qh70SNRcQJmVhXHfQ0qv7',
+          '1VVDr83Wf2tGmGzk8R4oxovcWg5xra_Bb',
+          '1Tl1HI5K68yi9TJWkFsm9XIpRPGVAoON6',
+          '1cnc9EWQjqAj3wdXnSRXsvUusr8fqBR6U'
+        ]
+      },
+      rodoviariaColon: {
+        title: 'Rodoviária Colon',
+        images: [
+          '1MhuZcCjyQdVFcHIRvwmVZ5C7YGXeDzKu',
+          '138bGWHso9tOLi9izxQYR_TA0s8Enhcsh'
+        ]
+      },
+      institutoCuida: {
+        title: 'Instituto CUIDA',
+        images: [
+          '1er2p9mhTFJB3n07bEUvFo5VDjnHJkZpC',
+          '1wV0D9wXDg1bo6no64NrwefnkKBtlbq8Y',
+          '1SKYe0pfUXXuXLYLLZh9ufORvC1kkXn5W',
+          '1Hz_P0d0DnaGN6DBHprD7COwKVt8uUvFn'
+        ]
+      },
+      summitResidential: {
+        title: 'Summit Residential',
+        images: [
+          '1ncn_Cu0vfHZb0EDMJXsjm3GWV2ez-Kht',
+          '1b4x_3K64tOtBq_FLs6xbViwAa0NaDzVt'
+        ]
+      }
     };
+
     let currentGalleryKey = null;
     let currentGalleryIdx = 0;
 
@@ -1424,44 +1175,48 @@
       document.body.style.overflow = 'hidden';
       renderGalleryView();
     }
+
     function closeProjectGallery() {
       document.getElementById('galleryModal').classList.add('hidden');
       document.body.style.overflow = '';
     }
+
     function changeGalleryImage(dir) {
       const gallery = projectGalleries[currentGalleryKey];
       if (!gallery) return;
       currentGalleryIdx = (currentGalleryIdx + dir + gallery.images.length) % gallery.images.length;
       renderGalleryView();
     }
+
     function setGalleryImage(idx) {
       currentGalleryIdx = idx;
       renderGalleryView();
     }
+
     function renderGalleryView() {
       const gallery = projectGalleries[currentGalleryKey];
       if (!gallery) return;
       const id = gallery.images[currentGalleryIdx];
       document.getElementById('galleryMainImg').src = `https://drive.google.com/thumbnail?id=${id}&sz=w2000`;
       document.getElementById('galleryCounter').textContent = `${currentGalleryIdx + 1} / ${gallery.images.length}`;
-      document.getElementById('galleryThumbs').innerHTML = gallery.images.map((imgId, i) => `
+      const thumbsEl = document.getElementById('galleryThumbs');
+      thumbsEl.innerHTML = gallery.images.map((imgId, i) => `
         <button type="button" onclick="setGalleryImage(${i})" class="shrink-0 w-16 h-11 rounded-lg overflow-hidden border-2 transition ${i === currentGalleryIdx ? 'border-[#C5A065] opacity-100' : 'border-transparent opacity-50 hover:opacity-85'}">
           <img src="https://drive.google.com/thumbnail?id=${imgId}&sz=w400" alt="Thumb ${i + 1}" class="w-full h-full object-cover" />
         </button>
       `).join('');
     }
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (!document.getElementById('panoeeModal').classList.contains('hidden')) closePanoeeModal();
-        if (!document.getElementById('galleryModal').classList.contains('hidden')) closeProjectGallery();
-      }
-      if (!document.getElementById('galleryModal').classList.contains('hidden')) {
-        if (e.key === 'ArrowRight') changeGalleryImage(1);
-        if (e.key === 'ArrowLeft') changeGalleryImage(-1);
-      }
+      if (document.getElementById('galleryModal').classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeProjectGallery();
+      if (e.key === 'ArrowRight') changeGalleryImage(1);
+      if (e.key === 'ArrowLeft') changeGalleryImage(-1);
     });
 
-    // Copy Email
+    // ---------------------------------------------------------
+    // 7. Copy Email Helper
+    // ---------------------------------------------------------
     function copyEmail(btn) {
       const email = 'arquitetogabrielfer@gmail.com';
       const temp = document.createElement('textarea');
@@ -1470,7 +1225,11 @@
       temp.style.opacity = '0';
       document.body.appendChild(temp);
       temp.select();
-      try { document.execCommand('copy'); } catch (err) { console.error('Copy failed:', err); }
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        console.error('Copy failed:', err);
+      }
       document.body.removeChild(temp);
 
       const label = btn.querySelector('span');
