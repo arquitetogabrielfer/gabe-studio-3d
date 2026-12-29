@@ -851,6 +851,19 @@
                 <span class="px-3.5 py-1.5 rounded-full bg-[#171A21] border border-[#262A34] text-xs text-[#F3F4F6]">Post-Production</span>
               </div>
             </div>
+
+            <div class="pt-2">
+              <a
+                id="btnDownloadPortfolio"
+                href="https://drive.google.com/file/d/1l1HZ3DFYNE-cLrW_k2e8O06Ia6qXqfoV/view?usp=drive_link"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#171A21] hover:bg-[#262A34] border border-[#C5A065]/50 hover:border-[#C5A065] text-[#F3F4F6] text-sm font-semibold transition"
+              >
+                <i data-lucide="file-text" class="w-4 h-4 text-[#C5A065]"></i>
+                <span data-i18n="downloadPdfBtn">View Portfolio (PDF)</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -1077,6 +1090,7 @@
         aboutEyebrow: 'About',
         aboutBio: 'Architectural Visualization Specialist with 4 years of experience helping architecture studios and developers turn concepts into clear, photorealistic visuals and interactive 360° tours that accelerate client approvals.',
         skillsTitle: 'Core Skills',
+        downloadPdfBtn: 'View Portfolio (PDF)',
         contactEyebrow: 'Discuss Your Project',
         contactTitle: "Let's visualize your next project.",
         contactSub: 'Send your floor plans or 3D model and receive a tailored proposal.',
@@ -1163,6 +1177,7 @@
         aboutEyebrow: 'Sobre',
         aboutBio: 'Especialista em Visualização Arquitetônica com 4 anos de experiência ajudando escritórios e construtoras a transformar conceitos em imagens fotorrealistas e tours 360° que aceleram a aprovação dos clientes.',
         skillsTitle: 'Principais Habilidades',
+        downloadPdfBtn: 'Ver Portfólio (PDF)',
         contactEyebrow: 'Discuta Seu Projeto',
         contactTitle: 'Vamos dar vida ao seu próximo projeto.',
         contactSub: 'Envie suas plantas ou modelo 3D e receba uma proposta sob medida.',
@@ -1249,6 +1264,7 @@
         aboutEyebrow: 'À propos',
         aboutBio: 'Spécialiste en visualisation architecturale avec 4 ans d’expérience, aidant les agences et promoteurs à transformer leurs concepts en images photoréalistes et visites 360°.',
         skillsTitle: 'Compétences Clés',
+        downloadPdfBtn: 'Voir le Portfolio (PDF)',
         contactEyebrow: 'Discuter de votre projet',
         contactTitle: 'Visualisons votre prochain projet.',
         contactSub: 'Envoyez vos plans ou votre modèle 3D pour recevoir une proposition sur mesure.',
@@ -1262,6 +1278,12 @@
 
     let currentLang = 'en';
 
+    const portfolioPdfByLang = {
+      en: 'https://drive.google.com/file/d/1l1HZ3DFYNE-cLrW_k2e8O06Ia6qXqfoV/view?usp=drive_link',
+      pt: 'https://drive.google.com/file/d/1ejrUFmUzBw6sKDhfU_onQj8LAfCi_zkT/view?usp=drive_link',
+      fr: 'https://drive.google.com/file/d/1M1wd8KDP9T5RNCpiXxi56vgJaHgpPT5r/view?usp=drive_link'
+    };
+
     function setLanguage(lang) {
       currentLang = lang;
       const dict = translations[lang] || translations.en;
@@ -1269,6 +1291,8 @@
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = dict[key];
       });
+      const pdfBtn = document.getElementById('btnDownloadPortfolio');
+      if (pdfBtn) pdfBtn.href = portfolioPdfByLang[lang] || portfolioPdfByLang.en;
       const activeClass = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#C5A065] text-[#0F1115] transition';
       const inactiveClass = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[#9CA3AF] hover:text-white transition';
       document.getElementById('btnLangEn').className = lang === 'en' ? activeClass : inactiveClass;
