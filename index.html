@@ -151,13 +151,13 @@
 
   <!-- HEADER -->
   <header class="fixed top-0 left-0 right-0 z-40 bg-[#0F1115]/85 backdrop-blur-md border-b border-[#262A34]/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 md:h-24 flex items-center justify-between gap-2 sm:gap-4">
       <!-- Brand Logo (Google Drive) -->
       <a href="#top" class="flex items-center shrink-0" aria-label="Gabe Studio 3D">
         <img
           src="https://drive.google.com/thumbnail?id=13kC0AjV3XMVp0pDLCDBK8YKD0C4iXsC8&sz=w1000"
           alt="Gabe Studio 3D"
-          class="h-16 sm:h-20 w-auto object-contain"
+          class="h-12 sm:h-16 md:h-20 w-auto object-contain"
         />
       </a>
 
@@ -170,33 +170,59 @@
         <a href="#contact" data-i18n="navContact" class="hover:text-[#C5A065] transition">Contact</a>
       </nav>
 
-      <!-- Language Toggle (EN | PT | FR) + CTA -->
-      <div class="flex items-center gap-3 shrink-0">
-        <div class="flex items-center bg-[#171A21] border border-[#262A34] rounded-full p-0.5 text-[11px] font-semibold">
-          <button type="button" id="btnLangEn" onclick="setLanguage('en')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#C5A065] text-[#0F1115] transition">
-            <img src="https://drive.google.com/thumbnail?id=1cPR0dAz7xjWPXsS4bGJQbvLH4pU2Ns_p&sz=w100" alt="EN" class="w-4 h-3 object-cover rounded-[2px]" />
+      <!-- Language Toggle (EN | PT | FR) + CTA + Mobile Menu Button -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="flex items-center bg-[#171A21] border border-[#262A34] rounded-full p-0.5 text-[10px] sm:text-[11px] font-semibold">
+          <button type="button" id="btnLangEn" onclick="setLanguage('en')" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[#C5A065] text-[#0F1115] transition">
+            <img src="https://drive.google.com/thumbnail?id=1cPR0dAz7xjWPXsS4bGJQbvLH4pU2Ns_p&sz=w100" alt="EN" class="w-3.5 h-2.5 sm:w-4 sm:h-3 object-cover rounded-[2px]" />
             <span>EN</span>
           </button>
-          <button type="button" id="btnLangPt" onclick="setLanguage('pt')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[#9CA3AF] hover:text-white transition">
-            <img src="https://drive.google.com/thumbnail?id=1E_TFyV6dYXvjHje5T8UoRYfabjoObbkn&sz=w100" alt="PT" class="w-4 h-3 object-cover rounded-[2px]" />
+          <button type="button" id="btnLangPt" onclick="setLanguage('pt')" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-full text-[#9CA3AF] hover:text-white transition">
+            <img src="https://drive.google.com/thumbnail?id=1E_TFyV6dYXvjHje5T8UoRYfabjoObbkn&sz=w100" alt="PT" class="w-3.5 h-2.5 sm:w-4 sm:h-3 object-cover rounded-[2px]" />
             <span>PT</span>
           </button>
-          <button type="button" id="btnLangFr" onclick="setLanguage('fr')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[#9CA3AF] hover:text-white transition">
-            <img src="https://drive.google.com/thumbnail?id=1A5_mT8aawOLWnxpJABcayyVUAb5Ky2xk&sz=w100" alt="FR" class="w-4 h-3 object-cover rounded-[2px]" />
+          <button type="button" id="btnLangFr" onclick="setLanguage('fr')" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-full text-[#9CA3AF] hover:text-white transition">
+            <img src="https://drive.google.com/thumbnail?id=1A5_mT8aawOLWnxpJABcayyVUAb5Ky2xk&sz=w100" alt="FR" class="w-3.5 h-2.5 sm:w-4 sm:h-3 object-cover rounded-[2px]" />
             <span>FR</span>
           </button>
         </div>
         <button type="button" onclick="openPanoeeModal()" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C5A065] hover:bg-[#D6B784] text-[#0F1115] text-xs font-semibold transition">
           <span data-i18n="navTourBtn">360° Tour</span>
         </button>
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          onclick="toggleMobileMenu()"
+          class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#171A21] border border-[#262A34] text-[#F3F4F6] hover:border-[#C5A065]/60 transition"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <i data-lucide="menu" id="mobileMenuIconOpen" class="w-5 h-5"></i>
+          <i data-lucide="x" id="mobileMenuIconClose" class="w-5 h-5 hidden"></i>
+        </button>
       </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-[#262A34] bg-[#0F1115]/95 backdrop-blur-xl">
+      <nav class="px-4 py-5 flex flex-col gap-1 text-sm font-medium text-[#D1D5DB]">
+        <a href="#scrollytelling" onclick="closeMobileMenu()" data-i18n="navProcess" class="px-4 py-3 rounded-xl hover:bg-[#171A21] hover:text-[#C5A065] transition">Process</a>
+        <a href="#compare" onclick="closeMobileMenu()" data-i18n="navCompare" class="px-4 py-3 rounded-xl hover:bg-[#171A21] hover:text-[#C5A065] transition">Before / After</a>
+        <a href="#projects" onclick="closeMobileMenu()" data-i18n="navWork" class="px-4 py-3 rounded-xl hover:bg-[#171A21] hover:text-[#C5A065] transition">Selected Work</a>
+        <a href="#about" onclick="closeMobileMenu()" data-i18n="navAbout" class="px-4 py-3 rounded-xl hover:bg-[#171A21] hover:text-[#C5A065] transition">About</a>
+        <a href="#contact" onclick="closeMobileMenu()" data-i18n="navContact" class="px-4 py-3 rounded-xl hover:bg-[#171A21] hover:text-[#C5A065] transition">Contact</a>
+        <button type="button" onclick="closeMobileMenu(); openPanoeeModal();" class="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#C5A065] hover:bg-[#D6B784] text-[#0F1115] text-sm font-semibold transition">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+          <span data-i18n="navTourBtn">360° Tour</span>
+        </button>
+      </nav>
     </div>
   </header>
 
-  <main id="top" class="pt-24">
+  <main id="top" class="pt-20 md:pt-24">
 
     <!-- HERO SECTION -->
-    <section class="relative min-h-[88vh] flex items-center overflow-hidden">
+    <section class="relative min-h-[82vh] md:min-h-[88vh] flex items-center overflow-hidden">
       <!-- Darkened Background Video -->
       <div class="absolute inset-0 z-0">
         <video
@@ -213,15 +239,15 @@
         <div class="absolute inset-0 bg-gradient-to-r from-[#0F1115]/75 via-[#0F1115]/40 to-transparent"></div>
       </div>
 
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-24 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
         <!-- Left Copy -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171A21]/90 border border-[#C5A065]/30 text-[11px] font-medium tracking-wider uppercase text-[#C5A065]">
+        <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171A21]/90 border border-[#C5A065]/30 text-[10px] sm:text-[11px] font-medium tracking-wider uppercase text-[#C5A065]">
             <span class="w-1.5 h-1.5 rounded-full bg-[#C5A065] animate-pulse"></span>
             <span data-i18n="heroBadge">Remote Archviz • Worldwide Studios</span>
           </div>
 
-          <h1 data-i18n="heroTitle" class="font-serif-display text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-white">
+          <h1 data-i18n="heroTitle" class="font-serif-display text-3xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight text-white">
             Bringing architectural visions to life in photorealistic 3D.
           </h1>
 
@@ -960,8 +986,8 @@
   </footer>
 
   <!-- PANOEE 360° MODAL -->
-  <div id="panoeeModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="relative w-full max-w-6xl h-[80vh] bg-[#171A21] border border-[#262A34] rounded-2xl overflow-hidden flex flex-col shadow-2xl">
+  <div id="panoeeModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="relative w-full max-w-6xl h-[88vh] sm:h-[80vh] bg-[#171A21] border border-[#262A34] rounded-2xl overflow-hidden flex flex-col shadow-2xl">
       <div class="h-14 px-5 border-b border-[#262A34] flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2.5">
           <i data-lucide="compass" class="w-4 h-4 text-[#C5A065]"></i>
@@ -1307,11 +1333,38 @@
       });
       const pdfBtn = document.getElementById('btnDownloadPortfolio');
       if (pdfBtn) pdfBtn.href = portfolioPdfByLang[lang] || portfolioPdfByLang.en;
-      const activeClass = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#C5A065] text-[#0F1115] transition';
-      const inactiveClass = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[#9CA3AF] hover:text-white transition';
+      const activeClass = 'inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-[#C5A065] text-[#0F1115] transition';
+      const inactiveClass = 'inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-full text-[#9CA3AF] hover:text-white transition';
       document.getElementById('btnLangEn').className = lang === 'en' ? activeClass : inactiveClass;
       document.getElementById('btnLangPt').className = lang === 'pt' ? activeClass : inactiveClass;
       document.getElementById('btnLangFr').className = lang === 'fr' ? activeClass : inactiveClass;
+    }
+
+    // ---------------------------------------------------------
+    // 1.1 Mobile Menu Toggle
+    // ---------------------------------------------------------
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const iconOpen = document.getElementById('mobileMenuIconOpen');
+      const iconClose = document.getElementById('mobileMenuIconClose');
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !isHidden);
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+      btn.setAttribute('aria-expanded', String(isHidden));
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const iconOpen = document.getElementById('mobileMenuIconOpen');
+      const iconClose = document.getElementById('mobileMenuIconClose');
+      if (!menu) return;
+      menu.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
     }
 
     // ---------------------------------------------------------
